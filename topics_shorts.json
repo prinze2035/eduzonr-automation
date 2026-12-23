@@ -29,7 +29,7 @@
       "Next time an exam asks about matkas or desert coolers, just think..."
     ],
     "visuals": [
-      null,
+      {"type": "ai_image", "prompt": "traditional Indian terracotta clay matka water pot with cool water condensation droplets on surface, warm morning sunlight, clean educational documentary macro, high contrast"},
       {"type": "flow", "title": "MATKA COOLING LOOP", "steps": ["Tiny Clay Pores", "Water Seeps Out", "Evaporation", "Heat Absorbed"]},
       {"type": "stat", "badge": "EXAM KEYWORD", "value": 100, "suffix": "%", "label": "Cooling Effect Rule", "sub": "Evaporation always absorbs heat", "fill": 0.9},
       null,
