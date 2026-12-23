@@ -1,0 +1,20 @@
+{
+  "channel_name": "EduZonr",
+  "language_mode": "hinglish_voice_english_terms",
+  "voice_pool": [
+    ["hi-IN-SwaraNeural", "+6%", "+3Hz"],
+    ["hi-IN-MadhurNeural", "+4%", "+1Hz"]
+  ],
+  "format_modes": ["analogy_explainer", "scale_mystery", "exam_sprint"],
+  "schedule": {
+    "shorts_per_day": 2,
+    "longs_per_week": 2,
+    "alternating_cycle": ["class_9", "class_10"]
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrate": "192k",
+    "limiter": 0.95
+  }
+}

@@ -1,0 +1,67 @@
+name: EduZonr Cloud YouTube Automation
+
+on:
+  schedule:
+    # 01:30 UTC = 07:00 AM IST (Morning Concept Short)
+    - cron: "30 1 * * *"
+    # 13:30 UTC = 07:00 PM IST (Evening Concept Short)
+    - cron: "30 13 * * *"
+    # 05:30 UTC = 11:00 AM IST (Thu STEM Revision + Sun SST/English Revision Long)
+    - cron: "30 5 * * 0,4"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Video mode to run manually"
+        required: true
+        default: "short"
+        type: choice
+        options:
+          - short
+          - long
+
+permissions:
+  contents: write
+
+jobs:
+  render-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+      - name: Verify EduZonr pipeline health
+        run: python verify_pipeline.py
+      - name: Restore secrets
+        env:
+          ENV_CONTENT: ${{ secrets.EDUZONR_ENV }}
+          CLIENT_SECRETS_JSON: ${{ secrets.EDUZONR_CLIENT_SECRETS }}
+          TOKEN_JSON: ${{ secrets.EDUZONR_TOKEN }}
+        run: |
+          printf '%s' "$ENV_CONTENT" > .env
+          printf '%s' "$CLIENT_SECRETS_JSON" > client_secrets.json
+          printf '%s' "$TOKEN_JSON" > token.json
+      - name: Render and upload
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "30 5 * * 0,4" ]; then
+            MODE="long"
+          else
+            MODE="short"
+          fi
+          python run_daily.py --mode "$MODE" --upload
+      - name: Commit updated state.json
+        run: |
+          git config user.name "eduzonr-bot"
+          git config user.email "eduzonr-bot@users.noreply.github.com"
+          git add state.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Update EduZonr state"
+            git pull --rebase --autostash origin main && git push origin main
+          fi

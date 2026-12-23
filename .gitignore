@@ -1,0 +1,12 @@
+.env
+client_secrets.json
+token.json
+comment_token.json
+analytics_token.json
+__pycache__/
+*.pyc
+work/
+output/
+logs/
+run.lock
+.venv/
