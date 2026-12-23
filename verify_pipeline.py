@@ -12,7 +12,7 @@ VALID_VISUAL_TYPES = {"stat", "bars", "flow", "rule", "ai_image"}
 
 def main() -> int:
     errors: list[str] = []
-    for fname in ("video_builder.py", "motion_visuals.py", "run_daily.py"):
+    for fname in ("video_builder.py", "motion_visuals.py", "run_daily.py", "comment_responder.py"):
         try:
             py_compile.compile(str(ROOT / fname), doraise=True)
         except py_compile.PyCompileError as exc:
