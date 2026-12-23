@@ -26,6 +26,9 @@ def main() -> int:
         if not (ROOT / "assets" / "sfx" / sfx).exists():
             errors.append(f"Missing SFX asset: {sfx}")
 
+    import re
+    banned_re = re.compile(r"\b(cbse|ncert|icse|cisce|isc)\b", re.IGNORECASE)
+
     for tf in ("topics_shorts.json", "topics_long.json"):
         data = json.loads((ROOT / tf).read_text(encoding="utf-8"))
         seen_ids: set[str] = set()
@@ -34,6 +37,10 @@ def main() -> int:
             if not tid or tid in seen_ids:
                 errors.append(f"Duplicate/missing ID in {tf}: {tid}")
             seen_ids.add(tid)
+            check_blob = " ".join([t.get("title", ""), t.get("description", ""), " ".join(t.get("tags") or [])])
+            m = banned_re.search(check_blob)
+            if m:
+                errors.append(f"{tid}: board/publisher name '{m.group(0)}' found (keep concept-only!)")
             if tf == "topics_shorts.json" and t.get("format_mode") not in VALID_MODES:
                 errors.append(f"{tid}: invalid format_mode {t.get('format_mode')}")
             hi, en = t.get("lines_hi") or [], t.get("lines_en") or []

@@ -125,12 +125,12 @@ def _find_related_long(topic: dict, state: dict) -> dict | None:
 
 
 def _build_rich_description(topic: dict, mode: str, hashtag_line: str, related_long: dict | None = None) -> str:
-    """Generate a high-retention documentary description matching top-performing AI channels."""
+    """Generate a compliant, high-retention educational description for EduZonr."""
     parts: list[str] = []
     if mode == "short" and related_long and related_long.get("id"):
         parts.append(
-            f"🎥 Watch the full deep-dive documentary on YADEEIN:\n"
-            f"{related_long.get('title', 'Full Episode')} — https://youtu.be/{related_long['id']}"
+            f"Watch the full weekly revision & memory tricks on EduZonr:\n"
+            f"{related_long.get('title', 'Full Revision')} — https://youtu.be/{related_long['id']}"
         )
 
     base_desc = topic.get("description", "").strip()
@@ -142,22 +142,23 @@ def _build_rich_description(topic: dict, mode: str, hashtag_line: str, related_l
         if chapter_block and "00:00" not in base_desc:
             parts.append(chapter_block)
         parts.append(
-            "What surprised you most in this episode? Share your experience or question in the comments — "
-            "we read and reply personally in your language!\n"
-            "Subscribe to YADEEIN for deep-dive stories, real science, hidden history, and fascinating facts."
+            "Have a doubt on any concept or numerical? Drop your question in the comments — "
+            "we reply in English (or reply 'Hindi' for Hinglish explanation)!\n"
+            "Subscribe to EduZonr for daily Class 9 & 10 concept Shorts and weekly memory-trick revisions."
         )
     else:
         parts.append(
-            "Enjoyed this insight? Comment your thoughts below and subscribe to YADEEIN for daily mind-blowing Shorts!"
+            "Have a doubt? Comment your question below (English or Hindi) — and subscribe to EduZonr for daily concept Shorts!"
         )
 
     sources = topic.get("sources") or []
     if sources and "Sources" not in base_desc:
-        parts.append(f"Sources & References: {', '.join(sources)}")
+        parts.append(f"References: {', '.join(sources)}")
 
     parts.append(
-        "Visuals: Licensed royalty-free stock footage (Pixabay/Pexels) + original graphics.\n"
-        "Disclosure: Created for educational & informational purposes with transparent synthetic-media disclosure."
+        "Disclaimer: EduZonr is an independent educational channel and is not affiliated with, sponsored by, or endorsed by any education board, government body, or textbook publisher. "
+        "All explanations, examples, and animations are 100% original and created strictly for concept learning.\n"
+        "Visuals & Audio: Licensed royalty-free stock footage (Pixabay/Pexels), original procedural animations & SFX, and AI-assisted narration (disclosed per YouTube synthetic-media policy)."
     )
     parts.append(hashtag_line)
     return "\n\n".join(parts)
