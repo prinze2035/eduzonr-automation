@@ -36,10 +36,17 @@ FONT_CANDIDATES_REG = [
 ]
 
 PALETTES = {
-    "business": {"bg1": (10, 18, 34), "bg2": (18, 34, 62), "accent": (255, 196, 46), "accent2": (0, 212, 170), "text": (250, 250, 255), "muted": (175, 192, 218)},
-    "psychology": {"bg1": (20, 12, 36), "bg2": (38, 22, 66), "accent": (194, 130, 255), "accent2": (255, 184, 68), "text": (250, 248, 255), "muted": (188, 176, 216)},
-    "aviation": {"bg1": (8, 20, 38), "bg2": (16, 44, 78), "accent": (88, 196, 255), "accent2": (255, 204, 64), "text": (246, 250, 255), "muted": (172, 198, 224)},
-    "default": {"bg1": (12, 20, 32), "bg2": (22, 38, 58), "accent": (255, 204, 51), "accent2": (82, 212, 255), "text": (250, 250, 255), "muted": (180, 195, 214)},
+    # Exact 3 EduZonr visual-effect formats modeled on the user's 3 reference Shorts:
+    # 1. scale_mystery     -> gzE8G3xYsQc (Cosmic purple/electric-blue starfield & nebula glow)
+    "scale_mystery": {"name": "scale_mystery", "bg1": (12, 8, 36), "bg2": (36, 18, 78), "accent": (255, 198, 56), "accent2": (84, 216, 255), "text": (250, 250, 255), "muted": (196, 186, 232)},
+    # 2. analogy_explainer -> XoTQtnYWOlQ (Vibrant blue-violet 3D bio/science orbs & soft glow)
+    "analogy_explainer": {"name": "analogy_explainer", "bg1": (8, 22, 48), "bg2": (24, 34, 92), "accent": (0, 230, 196), "accent2": (182, 132, 255), "text": (248, 252, 255), "muted": (184, 208, 236)},
+    # 3. exam_sprint       -> 5XSpVgZzfmI (High-contrast emerald/gold educational blueprint diagrams)
+    "exam_sprint": {"name": "exam_sprint", "bg1": (6, 20, 30), "bg2": (10, 44, 54), "accent": (255, 208, 56), "accent2": (0, 224, 164), "text": (250, 252, 255), "muted": (182, 214, 220)},
+    "business": {"name": "business", "bg1": (10, 18, 34), "bg2": (18, 34, 62), "accent": (255, 196, 46), "accent2": (0, 212, 170), "text": (250, 250, 255), "muted": (175, 192, 218)},
+    "psychology": {"name": "psychology", "bg1": (20, 12, 36), "bg2": (38, 22, 66), "accent": (194, 130, 255), "accent2": (255, 184, 68), "text": (250, 248, 255), "muted": (188, 176, 216)},
+    "aviation": {"name": "aviation", "bg1": (8, 20, 38), "bg2": (16, 44, 78), "accent": (88, 196, 255), "accent2": (255, 204, 64), "text": (246, 250, 255), "muted": (172, 198, 224)},
+    "default": {"name": "exam_sprint", "bg1": (6, 20, 30), "bg2": (10, 44, 54), "accent": (255, 208, 56), "accent2": (0, 224, 164), "text": (250, 252, 255), "muted": (182, 214, 220)},
 }
 
 
@@ -56,6 +63,14 @@ def _load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFo
 
 def _pick_palette(category: str = "") -> dict:
     c = category.strip().lower()
+    if c in PALETTES:
+        return PALETTES[c]
+    if any(k in c for k in ("scale", "cosmic", "space", "mystery")):
+        return PALETTES["scale_mystery"]
+    if any(k in c for k in ("analogy", "cell", "bio", "explainer")):
+        return PALETTES["analogy_explainer"]
+    if any(k in c for k in ("exam", "sprint", "diagram", "revision")):
+        return PALETTES["exam_sprint"]
     if any(k in c for k in ("biz", "business", "money", "finance")):
         return PALETTES["business"]
     if any(k in c for k in ("psych", "mind", "behavior")):
@@ -71,7 +86,7 @@ def _ease_out_cubic(t: float) -> float:
 
 
 def _make_background(width: int, height: int, pal: dict, phase: float = 0.0) -> Image.Image:
-    """Create a sleek dark-cinema gradient background with subtle animated grid/glow."""
+    """Create theme-specific animated VFX backdrop matching EduZonr's 3 reference formats."""
     img = Image.new("RGB", (width, height), pal["bg1"])
     draw = ImageDraw.Draw(img)
     steps = 36
@@ -87,19 +102,58 @@ def _make_background(width: int, height: int, pal: dict, phase: float = 0.0) -> 
         )
         draw.rectangle([(0, y0), (width, y1)], fill=color)
 
-    # Subtle animated diagonal grid lines for documentary/business motion feel
-    grid_gap = max(72, width // 12)
-    offset = int((phase * grid_gap) % grid_gap)
-    line_col = (min(255, b2[0] + 18), min(255, b2[1] + 22), min(255, b2[2] + 30))
-    for x in range(-grid_gap, width + grid_gap, grid_gap):
-        draw.line([(x + offset, 0), (x + offset, height)], fill=line_col, width=1)
-    for y in range(0, height, grid_gap):
-        draw.line([(0, y), (width, y)], fill=line_col, width=1)
-
-    # Glowing corner accent rings
-    r = int(min(width, height) * (0.28 + 0.02 * math.sin(phase * 2 * math.pi)))
-    cx, cy = int(width * 0.85), int(height * 0.22)
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=pal["accent"], width=2)
+    mode = pal.get("name", "exam_sprint")
+    if mode == "scale_mystery":
+        # Cosmic twinkling starfield + drifting nebula rings (gzE8G3xYsQc style)
+        for k in range(52):
+            sx = int(((k * 197 + phase * 48 * (1 + k % 3)) % width))
+            sy = int(((k * 313 + (k % 5) * 29) % height))
+            tw = 0.5 + 0.5 * math.sin(phase * 2 * math.pi * (1 + k % 3) + k)
+            r = 2 + int(tw * (3 if k % 7 == 0 else 2))
+            scol = pal["accent"] if k % 9 == 0 else (pal["accent2"] if k % 5 == 0 else (238, 240, 255))
+            draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=scol)
+        for ri, mult in enumerate((0.22, 0.34, 0.46)):
+            r = int(min(width, height) * (mult + 0.015 * math.sin(phase * 2 * math.pi + ri)))
+            cx, cy = int(width * 0.5), int(height * 0.42)
+            ocol = (min(255, b2[0] + 46), min(255, b2[1] + 28), min(255, b2[2] + 74))
+            draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=ocol, width=2)
+    elif mode == "analogy_explainer":
+        # Floating translucent scientific bokeh/cell orbs + soft rings (XoTQtnYWOlQ style)
+        for k in range(18):
+            ox = int(((k * 239 + math.sin(phase * 2 * math.pi + k) * 34) % width))
+            oy = int(((k * 347 - phase * 90 * (0.6 + (k % 3) * 0.25)) % height))
+            r = 22 + (k % 4) * 16
+            ring_col = pal["accent"] if k % 2 == 0 else pal["accent2"]
+            draw.ellipse([ox - r, oy - r, ox + r, oy + r], outline=ring_col, width=2)
+            if k % 3 == 0:
+                ir = max(6, r // 3)
+                draw.ellipse([ox - ir, oy - ir, ox + ir, oy + ir], fill=(min(255, b2[0] + 34), min(255, b2[1] + 48), min(255, b2[2] + 62)))
+        cx, cy = int(width * 0.84), int(height * 0.20)
+        r = int(min(width, height) * (0.24 + 0.02 * math.sin(phase * 2 * math.pi)))
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=pal["accent"], width=3)
+    else:
+        # High-contrast animated educational blueprint grid + corner reticles (5XSpVgZzfmI style)
+        grid_gap = max(72, width // 12)
+        offset = int((phase * grid_gap * 0.6) % grid_gap)
+        line_col = (min(255, b2[0] + 18), min(255, b2[1] + 24), min(255, b2[2] + 28))
+        for x in range(-grid_gap, width + grid_gap, grid_gap):
+            draw.line([(x + offset, 0), (x + offset, height)], fill=line_col, width=1)
+        for y in range(0, height, grid_gap):
+            draw.line([(0, y), (width, y)], fill=line_col, width=1)
+        # Subtle pulsing corner target brackets
+        pad, arm = 48, 54
+        bc = pal["accent2"]
+        for (px, py, dx, dy) in (
+            (pad, pad + 70, 1, 1),
+            (width - pad, pad + 70, -1, 1),
+            (pad, height - pad - 120, 1, -1),
+            (width - pad, height - pad - 120, -1, -1),
+        ):
+            draw.line([(px, py), (px + dx * arm, py)], fill=bc, width=4)
+            draw.line([(px, py), (px, py + dy * arm)], fill=bc, width=4)
+        r = int(min(width, height) * (0.24 + 0.015 * math.sin(phase * 2 * math.pi)))
+        cx, cy = int(width * 0.85), int(height * 0.22)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=pal["accent"], width=2)
     return img
 
 

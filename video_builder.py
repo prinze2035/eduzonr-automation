@@ -666,9 +666,34 @@ def build_video(
     voice = topic.get("voice") or default_voice
     rate = topic.get("rate") or default_rate
     pitch = topic.get("pitch") or default_pitch
+    format_mode = (topic.get("format_mode") or "").strip().lower()
     cat_key = topic.get("category", "").strip().lower()
-    style_preset = dict(CATEGORY_STYLE_MAP.get(cat_key, random.choice(STYLE_PRESETS)))
-    style_preset["series_label"] = topic.get("series", "YADEEIN")
+    format_grade_map = {
+        "scale_mystery": {
+            "name": "eduzonr_cosmic",
+            "grade": "eq=contrast=1.10:saturation=1.12:brightness=-0.02,colorbalance=rs=0.04:gs=-0.03:bs=0.09,vignette=angle=PI/4",
+            "caption_color": "&H00FFFFFF",
+            "outline_color": "&H00381442",
+        },
+        "analogy_explainer": {
+            "name": "eduzonr_science_3d",
+            "grade": "eq=contrast=1.08:saturation=1.08:brightness=-0.01,colorbalance=rs=-0.03:gs=0.03:bs=0.07,vignette=angle=PI/5",
+            "caption_color": "&H00FFFFFF",
+            "outline_color": "&H00321B0A",
+        },
+        "exam_sprint": {
+            "name": "eduzonr_blueprint",
+            "grade": "eq=contrast=1.08:saturation=1.02:brightness=0.00,colorbalance=rs=-0.04:gs=0.04:bs=0.03,vignette=angle=PI/5",
+            "caption_color": "&H00FFFFFF",
+            "outline_color": "&H001E280A",
+        },
+    }
+    style_preset = dict(
+        format_grade_map.get(format_mode)
+        or CATEGORY_STYLE_MAP.get(cat_key)
+        or random.choice(STYLE_PRESETS)
+    )
+    style_preset["series_label"] = topic.get("series", "EduZonr")
 
     pexels_key = os.getenv("PEXELS_API_KEY", "")
     pixabay_key = os.getenv("PIXABAY_API_KEY", "")
@@ -718,7 +743,7 @@ def build_video(
             style_preset,
             clip_durations=short_seg_durs if short_seg_durs else None,
             visual_specs=visual_specs if visual_specs else None,
-            category=topic.get("category", ""),
+            category=format_mode or topic.get("category", ""),
         )
     else:
         # Long-form Netflix/documentary series: Spoken Intro Card + Per-Sentence Body + 10s End Screen
