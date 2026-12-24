@@ -1,9 +1,11 @@
 {
   "channel_name": "EduZonr",
-  "language_mode": "hinglish_voice_english_terms",
+  "language_mode": "english_only_no_subtitles",
+  "burn_subtitles": false,
+  "visual_mode": "animated_vfx_presentation_only",
   "voice_pool": [
-    ["hi-IN-SwaraNeural", "+6%", "+3Hz"],
-    ["hi-IN-MadhurNeural", "+4%", "+1Hz"]
+    ["en-US-AvaNeural", "+4%", "+1Hz"],
+    ["en-US-AndrewNeural", "+3%", "+0Hz"]
   ],
   "format_modes": ["analogy_explainer", "scale_mystery", "exam_sprint"],
   "schedule": {

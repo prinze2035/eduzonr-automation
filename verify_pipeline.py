@@ -7,7 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 VALID_MODES = {"analogy_explainer", "scale_mystery", "exam_sprint"}
-VALID_VISUAL_TYPES = {"stat", "bars", "flow", "rule", "ai_image"}
+VALID_VISUAL_TYPES = {
+    "hero", "title", "stat", "bars", "compare", "flow",
+    "rule", "timeline", "orbit", "scale", "diagram", "takeaway", "ai_image",
+}
 
 
 def main() -> int:
@@ -21,6 +24,8 @@ def main() -> int:
     vb = (ROOT / "video_builder.py").read_text(encoding="utf-8")
     if "aresample=48000" not in vb or "alimiter=limit=0.95" not in vb:
         errors.append("Missing 48kHz stereo / limiter audio fix in video_builder.py")
+    if "ass='" in vb:
+        errors.append("Found burned-in ASS subtitles in EduZonr video_builder.py (must be English-only, NO subtitles!)")
 
     for sfx in ("whoosh.wav", "chime.wav", "bass_drop.wav"):
         if not (ROOT / "assets" / "sfx" / sfx).exists():

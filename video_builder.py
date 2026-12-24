@@ -13,7 +13,7 @@ import edge_tts
 import requests
 
 from logo_generator import create_end_screen_card, create_intro_card, generate_channel_logo
-from motion_visuals import render_motion_clip
+from motion_visuals import auto_build_visual_spec, render_motion_clip
 
 ASSETS_DIR = Path(__file__).parent / "assets"
 MUSIC_DIR = ASSETS_DIR / "music"
@@ -41,13 +41,12 @@ def _find_binary(name: str) -> str:
 FFMPEG_BIN = _find_binary("ffmpeg")
 FFPROBE_BIN = _find_binary("ffprobe")
 
-# Warm, sweet, lively Hindi narrator variations (bright & engaging, rotates sequentially)
-HINDI_VOICE_POOL = [
-    ("hi-IN-SwaraNeural", "+6%", "+4Hz"),
-    ("hi-IN-SwaraNeural", "+8%", "+5Hz"),
-    ("hi-IN-SwaraNeural", "+4%", "+3Hz"),
-    ("hi-IN-SwaraNeural", "+5%", "+6Hz"),
+# Crisp, engaging English narrator pool for EduZonr (English only, no subtitles)
+ENGLISH_VOICE_POOL = [
+    ("en-US-AvaNeural", "+4%", "+1Hz"),
+    ("en-US-AndrewNeural", "+3%", "+0Hz"),
 ]
+HINDI_VOICE_POOL = ENGLISH_VOICE_POOL  # backwards-compat alias
 
 # Cinematic color language by pillar: Aviation=Blue, Mysteries=Dark Cyan, Psychology=Purple, Myths=Gold
 CATEGORY_STYLE_MAP = {
@@ -499,44 +498,29 @@ def _build_visual_track(
     clip_durations: list[float] | None = None,
     visual_specs: list[dict | None] | None = None,
     category: str = "",
+    topic: dict | None = None,
+    spoken_lines: list[str] | None = None,
+    series_label: str = "EduZonr",
+    animation_only: bool = True,
 ) -> None:
-    """Create a scaled, color-graded visual track blending animated motion graphics, AI Ken Burns, and HD stock clips."""
+    """Create a 100% animated, colorful VFX presentation visual track (no random stock clips)."""
     base_filter = (
         f"scale={width}:{height}:force_original_aspect_ratio=increase,"
         f"crop={width}:{height},setsar=1,"
         f"{style_preset['grade']}"
     )
 
-    if not clips and not (visual_specs and any(visual_specs)):
-        cmd = [
-            FFMPEG_BIN,
-            "-y",
-            "-f",
-            "lavfi",
-            "-i",
-            f"color=c=#1b2432:s={width}x{height}:d={duration:.2f}",
-            "-vf",
-            "vignette=angle=PI/4",
-            "-r",
-            "30",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-pix_fmt",
-            "yuv420p",
-            str(visual_out),
-        ]
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        return
-
     norm_clips: list[Path] = []
     if clip_durations:
-        # Per-sentence mode: use animated motion graphic / AI Ken Burns if specified, else unique HD stock clip
+        total_segs = len(clip_durations)
         for idx, seg_dur in enumerate(clip_durations):
-            seg_d = max(1.2, float(seg_dur))
+            seg_d = max(1.5, float(seg_dur))
             norm = work_dir / f"seg_{idx}.mp4"
             spec = visual_specs[idx] if (visual_specs and idx < len(visual_specs)) else None
+            if not (isinstance(spec, dict) and spec.get("type")):
+                if animation_only:
+                    line_txt = spoken_lines[idx] if (spoken_lines and idx < len(spoken_lines)) else ""
+                    spec = auto_build_visual_spec(line_txt, idx, total_segs, topic or {"category": category})
             if isinstance(spec, dict) and spec.get("type"):
                 rendered = render_motion_clip(
                     spec=spec,
@@ -546,15 +530,31 @@ def _build_visual_track(
                     out_mp4=norm,
                     ffmpeg_bin=FFMPEG_BIN,
                     category=category,
+                    series_label=series_label,
+                )
+                if rendered is not None:
+                    norm_clips.append(rendered)
+                    continue
+                # If ai_image failed, fall back immediately to a procedural animated VFX slide
+                line_txt = spoken_lines[idx] if (spoken_lines and idx < len(spoken_lines)) else ""
+                fallback_spec = auto_build_visual_spec(line_txt, idx, total_segs, topic or {"category": category})
+                rendered = render_motion_clip(
+                    spec=fallback_spec,
+                    duration=seg_d,
+                    width=width,
+                    height=height,
+                    out_mp4=norm,
+                    ffmpeg_bin=FFMPEG_BIN,
+                    category=category,
+                    series_label=series_label,
                 )
                 if rendered is not None:
                     norm_clips.append(rendered)
                     continue
 
             if not clips:
-                # Fallback to animated stat/rule card if stock clips failed
-                fallback_spec = {"type": "stat", "badge": category or "YADEEIN", "value": idx + 1, "label": "Key Insight", "fill": 0.7}
-                rendered = render_motion_clip(fallback_spec, seg_d, width, height, norm, FFMPEG_BIN, category=category)
+                fallback_spec = {"type": "stat", "badge": category or "EDUZONR", "value": idx + 1, "label": "Key Concept", "fill": 0.85}
+                rendered = render_motion_clip(fallback_spec, seg_d, width, height, norm, FFMPEG_BIN, category=category, series_label=series_label)
                 if rendered is not None:
                     norm_clips.append(rendered)
                     continue
@@ -586,38 +586,11 @@ def _build_visual_track(
             subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             norm_clips.append(norm)
     else:
-        # Fallback: normalize each unique source clip ONCE, then cycle them in concat.txt
-        unique_norms: list[Path] = []
-        cut_dur = 3.5
-        for idx, clip in enumerate(clips):
-            norm = work_dir / f"norm_{idx}.mp4"
-            cmd = [
-                FFMPEG_BIN,
-                "-y",
-                "-stream_loop",
-                "-1",
-                "-i",
-                str(clip),
-                "-t",
-                f"{cut_dur:.2f}",
-                "-an",
-                "-vf",
-                f"{base_filter},fade=t=in:st=0:d=0.18",
-                "-r",
-                "30",
-                "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-pix_fmt",
-                "yuv420p",
-                str(norm),
-            ]
-            subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            unique_norms.append(norm)
-
-        num_segments = max(len(unique_norms), int(math.ceil(duration / cut_dur)))
-        norm_clips = [unique_norms[i % len(unique_norms)] for i in range(num_segments)]
+        fallback_spec = auto_build_visual_spec((topic or {}).get("title", "EduZonr"), 0, 1, topic or {"category": category})
+        norm = work_dir / "seg_0.mp4"
+        rendered = render_motion_clip(fallback_spec, max(2.0, duration), width, height, norm, FFMPEG_BIN, category=category, series_label=series_label)
+        if rendered is not None:
+            norm_clips.append(rendered)
 
     concat_file = work_dir / "concat.txt"
     concat_file.write_text(
@@ -649,19 +622,18 @@ def build_video(
     mode: str = "short",
     include_sonic_intro: bool = False,
 ) -> Path:
-    """Render a complete Yaadein MP4 video with Pure Hindi narration and English subtitles."""
+    """Render a complete EduZonr MP4 video: ENGLISH ONLY, NO SUBTITLES, 100% animated VFX presentation."""
     work_dir.mkdir(parents=True, exist_ok=True)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     is_short = mode == "short"
     width, height = (1080, 1920) if is_short else (1920, 1080)
-    orientation = "portrait" if is_short else "landscape"
 
-    lines_hi = topic.get("lines_hi") or topic.get("lines", [])
-    lines_en = topic.get("lines_en") or lines_hi
+    # ENGLISH ONLY: always narrate lines_en (fall back to lines_hi only if lines_en absent)
+    lines_en = topic.get("lines_en") or topic.get("lines") or topic.get("lines_hi", [])
 
-    default_voice, default_rate, default_pitch = HINDI_VOICE_POOL[
-        topic.get("_voice_index", random.randrange(len(HINDI_VOICE_POOL))) % len(HINDI_VOICE_POOL)
+    default_voice, default_rate, default_pitch = ENGLISH_VOICE_POOL[
+        topic.get("_voice_index", random.randrange(len(ENGLISH_VOICE_POOL))) % len(ENGLISH_VOICE_POOL)
     ]
     voice = topic.get("voice") or default_voice
     rate = topic.get("rate") or default_rate
@@ -671,19 +643,19 @@ def build_video(
     format_grade_map = {
         "scale_mystery": {
             "name": "eduzonr_cosmic",
-            "grade": "eq=contrast=1.10:saturation=1.12:brightness=-0.02,colorbalance=rs=0.04:gs=-0.03:bs=0.09,vignette=angle=PI/4",
+            "grade": "eq=contrast=1.08:saturation=1.10:brightness=0.00",
             "caption_color": "&H00FFFFFF",
             "outline_color": "&H00381442",
         },
         "analogy_explainer": {
             "name": "eduzonr_science_3d",
-            "grade": "eq=contrast=1.08:saturation=1.08:brightness=-0.01,colorbalance=rs=-0.03:gs=0.03:bs=0.07,vignette=angle=PI/5",
+            "grade": "eq=contrast=1.06:saturation=1.08:brightness=0.00",
             "caption_color": "&H00FFFFFF",
             "outline_color": "&H00321B0A",
         },
         "exam_sprint": {
             "name": "eduzonr_blueprint",
-            "grade": "eq=contrast=1.08:saturation=1.02:brightness=0.00,colorbalance=rs=-0.04:gs=0.04:bs=0.03,vignette=angle=PI/5",
+            "grade": "eq=contrast=1.06:saturation=1.05:brightness=0.00",
             "caption_color": "&H00FFFFFF",
             "outline_color": "&H001E280A",
         },
@@ -693,48 +665,31 @@ def build_video(
         or CATEGORY_STYLE_MAP.get(cat_key)
         or random.choice(STYLE_PRESETS)
     )
-    style_preset["series_label"] = topic.get("series", "EduZonr")
-
-    pexels_key = os.getenv("PEXELS_API_KEY", "")
-    pixabay_key = os.getenv("PIXABAY_API_KEY", "")
+    series_label = topic.get("series", "EduZonr")
+    style_preset["series_label"] = series_label
 
     voice_mp3 = work_dir / "voice.mp3"
-    ass_file = work_dir / "captions.ass"
     visual_mp4 = work_dir / "visual.mp4"
 
     part_results = asyncio.run(
-        _synthesize_hindi_lines(lines_hi, voice, rate, pitch, work_dir)
+        _synthesize_hindi_lines(lines_en, voice, rate, pitch, work_dir)
     )
     part_paths = [item[0] for item in part_results]
     part_durations = [item[1] for item in part_results]
 
     duration = _concat_audio_parts(part_paths, voice_mp3, work_dir)
-    _write_synced_english_ass(lines_en, part_durations, ass_file, width, height, style_preset)
 
     total_duration = duration + (6.0 if not is_short else 0.6)
 
-    # Fetch 1 UNIQUE HD clip per spoken sentence (using line_queries if provided, else expanded search_queries)
-    visual_queries = topic.get("line_queries") or topic.get("search_queries", [])
-    clips = _download_pixabay_clips(
-        visual_queries,
-        pixabay_key,
-        work_dir,
-        target_count=len(part_durations),
-        orientation=orientation,
-    )
-    if not clips:
-        clips = _download_pexels_clips(visual_queries, pexels_key, orientation, work_dir)
-    if not clips:
-        clips = _pick_local_clips()
-
+    # 100% animated colorful VFX educational presentations — NO random stock footage!
     visual_specs = topic.get("visuals") or []
+    category_key = format_mode or topic.get("category", "") or "science"
     if is_short:
-        # Pad the last sentence duration slightly by +0.6s to match total_duration
         short_seg_durs = list(part_durations)
         if short_seg_durs:
             short_seg_durs[-1] += 0.6
         _build_visual_track(
-            clips,
+            [],
             total_duration,
             width,
             height,
@@ -743,15 +698,20 @@ def build_video(
             style_preset,
             clip_durations=short_seg_durs if short_seg_durs else None,
             visual_specs=visual_specs if visual_specs else None,
-            category=format_mode or topic.get("category", ""),
+            category=category_key,
+            topic=topic,
+            spoken_lines=lines_en,
+            series_label=series_label,
+            animation_only=True,
         )
     else:
-        # Long-form Netflix/documentary series: Spoken Intro Card + Per-Sentence Body + 10s End Screen
         generate_channel_logo()
         intro_count = 2 if len(part_durations) >= 2 else 1
         intro_dur = max(4.5, sum(part_durations[:intro_count]))
         end_dur = 10.0
         body_durs = part_durations[intro_count:] if len(part_durations) > intro_count else part_durations
+        body_lines = lines_en[intro_count:] if len(lines_en) > intro_count else lines_en
+        body_specs = visual_specs[intro_count:] if (visual_specs and len(visual_specs) > intro_count) else visual_specs
         body_dur = max(total_duration - intro_dur - end_dur, sum(body_durs), 5.0)
 
         intro_png = work_dir / "intro_card.png"
@@ -761,9 +721,9 @@ def build_video(
         end_mp4 = work_dir / "end.mp4"
 
         create_intro_card(
-            series=topic.get("series", "Yaadein Documentary Series"),
+            series=topic.get("series", "EduZonr Concept Mastery"),
             episode_label=topic.get("episode", "Episode 1"),
-            title=topic.get("title", "Yaadein"),
+            title=topic.get("title", "EduZonr"),
             out_path=intro_png,
         )
         create_end_screen_card(
@@ -773,7 +733,7 @@ def build_video(
         )
         _image_to_clip(intro_png, intro_dur, width, height, intro_mp4)
         _build_visual_track(
-            clips,
+            [],
             body_dur,
             width,
             height,
@@ -781,6 +741,12 @@ def build_video(
             work_dir,
             style_preset,
             clip_durations=body_durs if body_durs else None,
+            visual_specs=body_specs if body_specs else None,
+            category=category_key,
+            topic=topic,
+            spoken_lines=body_lines,
+            series_label=series_label,
+            animation_only=True,
         )
         _image_to_clip(end_png, end_dur, width, height, end_mp4)
 
@@ -817,7 +783,6 @@ def build_video(
     outro_audio = MUSIC_DIR / "10_yaadein_outro.mp3"
     sfx_dir = ASSETS_DIR / "sfx"
     luts_dir = ASSETS_DIR / "luts"
-    ass_escaped = ass_file.resolve().as_posix().replace(":", r"\:")
 
     # Optional .cube LUT color grading (assets/luts/<name>.cube)
     lut_filter = ""
@@ -828,31 +793,34 @@ def build_video(
             lut_esc = lut_path.resolve().as_posix().replace(":", r"\:")
             lut_filter = f"lut3d='{lut_esc}',"
 
-    # Build lightweight SFX cue list (0s hook bass_drop, scene whooshes, chime on stat/rule cards)
+    # Build SFX cue list (0s hook bass_drop, scene whooshes, chime on stat/rule/compare/takeaway cards)
     sfx_cues: list[tuple[Path, int, float]] = []
     if (sfx_dir / "bass_drop.wav").exists():
-        sfx_cues.append((sfx_dir / "bass_drop.wav", 0, 0.20))
-    if is_short and part_durations:
+        sfx_cues.append((sfx_dir / "bass_drop.wav", 0, 0.22))
+    if part_durations:
         cursor_ms = 0
         for idx, pd in enumerate(part_durations):
-            if idx > 0 and idx < 6 and (sfx_dir / "whoosh.wav").exists():
+            if idx > 0 and idx < 10 and (sfx_dir / "whoosh.wav").exists():
                 sfx_cues.append((sfx_dir / "whoosh.wav", max(0, cursor_ms - 80), 0.16))
             spec = visual_specs[idx] if (visual_specs and idx < len(visual_specs)) else None
-            if isinstance(spec, dict) and spec.get("type") in ("stat", "rule") and (sfx_dir / "chime.wav").exists():
-                sfx_cues.append((sfx_dir / "chime.wav", cursor_ms + 120, 0.18))
+            if isinstance(spec, dict) and spec.get("type") in ("stat", "rule", "compare", "takeaway", "hero") and (sfx_dir / "chime.wav").exists():
+                sfx_cues.append((sfx_dir / "chime.wav", cursor_ms + 100, 0.18))
             cursor_ms += int(round(pd * 1000))
 
     use_sonic_intro = (not is_short or include_sonic_intro) and intro_audio.exists()
     use_outro = (not is_short) and outro_audio.exists()
 
+    # NO SUBTITLES: clean, vibrant VFX presentation video filter only!
+    fade_out_start = max(0.0, total_duration - 0.5)
+    video_vf = f"{lut_filter}fade=t=in:st=0:d=0.30,fade=t=out:st={fade_out_start:.2f}:d=0.50"
+
     if music_path:
         inputs = ["-i", str(visual_mp4), "-i", str(voice_mp3), "-stream_loop", "-1", "-i", str(music_path)]
         audio_labels = ["[nar]", "[bg]"]
-        fade_out_start = max(0.0, total_duration - 0.6)
         filter_parts = [
-            f"[0:v]{lut_filter}ass='{ass_escaped}',noise=alls=4:allf=t+u,fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_start:.2f}:d=0.6[v]",
+            f"[0:v]{video_vf}[v]",
             "[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[nar]",
-            "[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,lowpass=f=3500,volume=0.10[bg]",
+            "[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,lowpass=f=3500,volume=0.09[bg]",
         ]
         next_idx = 3
 
@@ -865,14 +833,14 @@ def build_video(
 
         if use_sonic_intro:
             inputs.extend(["-i", str(intro_audio)])
-            filter_parts.append(f"[{next_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.35[intro_a]")
+            filter_parts.append(f"[{next_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=0.32[intro_a]")
             audio_labels.append("[intro_a]")
             next_idx += 1
 
         if use_outro:
             outro_delay_ms = max(0, int((total_duration - 10.5) * 1000))
             inputs.extend(["-i", str(outro_audio)])
-            filter_parts.append(f"[{next_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay={outro_delay_ms}|{outro_delay_ms},volume=0.35[outro_a]")
+            filter_parts.append(f"[{next_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay={outro_delay_ms}|{outro_delay_ms},volume=0.32[outro_a]")
             audio_labels.append("[outro_a]")
 
         mix_inputs = "".join(audio_labels)
@@ -894,7 +862,7 @@ def build_video(
             "-preset",
             "veryfast",
             "-crf",
-            "21",
+            "19",
             "-ar",
             "48000",
             "-ac",
@@ -908,7 +876,6 @@ def build_video(
             str(output_path),
         ]
     else:
-        fade_out_start = max(0.0, total_duration - 0.6)
         cmd = [
             FFMPEG_BIN,
             "-y",
@@ -917,7 +884,7 @@ def build_video(
             "-i",
             str(voice_mp3),
             "-vf",
-            f"{lut_filter}ass='{ass_escaped}',noise=alls=4:allf=t+u,fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_start:.2f}:d=0.6",
+            video_vf,
             "-af",
             "aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=150,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,alimiter=limit=0.95",
             "-t",
@@ -927,7 +894,7 @@ def build_video(
             "-preset",
             "veryfast",
             "-crf",
-            "21",
+            "19",
             "-ar",
             "48000",
             "-ac",

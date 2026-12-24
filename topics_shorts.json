@@ -9,8 +9,12 @@
     "emotion": "Curiosity",
     "tone": "Friendly Tutor",
     "confidence": "HIGH",
-    "exam_terms": ["Evaporation", "Latent Heat of Vaporization", "Surface Area"],
-    "title": "Matke ka paani bina fridge ke thanda kaise rehta hai? | Evaporation #shorts",
+    "exam_terms": [
+      "Evaporation",
+      "Latent Heat of Vaporization",
+      "Surface Area"
+    ],
+    "title": "How Clay Pots Cool Water Without a Fridge | Evaporation #shorts",
     "thumbnail_text": "NATURAL FRIDGE\nEVAPORATION",
     "lines_hi": [
       "Matke ka paani bina fridge ke bhi itna thanda kaise rehta hai?",
@@ -29,17 +33,86 @@
       "Next time an exam asks about matkas or desert coolers, just think..."
     ],
     "visuals": [
-      {"type": "ai_image", "prompt": "traditional Indian terracotta clay matka water pot with cool water condensation droplets on surface, warm morning sunlight, clean educational documentary macro, high contrast"},
-      {"type": "flow", "title": "MATKA COOLING LOOP", "steps": ["Tiny Clay Pores", "Water Seeps Out", "Evaporation", "Heat Absorbed"]},
-      {"type": "stat", "badge": "EXAM KEYWORD", "value": 100, "suffix": "%", "label": "Cooling Effect Rule", "sub": "Evaporation always absorbs heat", "fill": 0.9},
-      null,
-      {"type": "rule", "badge": "MEMORY RULE", "code": "E-C-S", "points": ["Evaporation pulls heat", "Cooling stays inside", "Surface Area speeds it up"]},
-      null
+      {
+        "type": "hero",
+        "badge": "CLASS 9 SCIENCE",
+        "title": "Natural Fridge: How Clay Pots Cool Water",
+        "subtitle": "Zero electricity. Pure physics.",
+        "icon": "evaporation"
+      },
+      {
+        "type": "diagram",
+        "kind": "evaporation",
+        "title": "TINY CLAY PORES IN ACTION",
+        "labels": [
+          "Pores",
+          "Seepage",
+          "Vapor"
+        ],
+        "caption": "Microscopic pores let thin water reach outside."
+      },
+      {
+        "type": "flow",
+        "title": "EVAPORATION COOLING LOOP",
+        "steps": [
+          "Tiny Clay Pores",
+          "Water Seeps Out",
+          "Evaporation Pulls Heat",
+          "Water Stays Ice-Cool"
+        ],
+        "caption": "Surface molecules steal heat energy to escape."
+      },
+      {
+        "type": "stat",
+        "badge": "EXAM KEYWORD",
+        "value": 100,
+        "suffix": "%",
+        "label": "Latent Heat of Vaporization",
+        "sub": "Hidden heat absorbed during state change",
+        "fill": 0.92
+      },
+      {
+        "type": "rule",
+        "badge": "MEMORY RULE",
+        "code": "E-C-S",
+        "points": [
+          "Evaporation pulls heat away",
+          "Cooling stays inside the pot",
+          "Surface Area speeds cooling up"
+        ]
+      },
+      {
+        "type": "takeaway",
+        "badge": "EXAM RECAP",
+        "title": "Evaporation Causes Cooling!",
+        "points": [
+          "Clay matka cools naturally",
+          "Desert coolers use same law",
+          "More wind + area = faster"
+        ],
+        "cta": "Subscribe to EduZonr for daily animated science!"
+      }
     ],
-    "line_queries": ["clay pot water india", "water droplets macro", "steam evaporation heat", "summer sun water glass", "notebook studying", "cool water pouring"],
-    "search_queries": ["water evaporation", "clay pot water"],
-    "tags": ["eduzonr", "class9science", "evaporation", "latentheat", "shorts"],
-    "description": "Class 9 Science — Matter in Our Surroundings: Matke ka paani bina fridge ke thanda kaise rehta hai? Learn Evaporation & Latent Heat of Vaporization with the E-C-S memory rule!"
+    "line_queries": [
+      "clay pot water india",
+      "water droplets macro",
+      "steam evaporation heat",
+      "summer sun water glass",
+      "notebook studying",
+      "cool water pouring"
+    ],
+    "search_queries": [
+      "water evaporation",
+      "clay pot water"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "evaporation",
+      "latentheat",
+      "shorts"
+    ],
+    "description": "Class 9 Science — Matter in Our Surroundings: Learn how clay pots cool water using Evaporation & Latent Heat of Vaporization with the E-C-S memory rule!"
   },
   {
     "id": "edu_c9_d02_cell",
@@ -51,8 +124,14 @@
     "emotion": "Wonder",
     "tone": "Friendly Tutor",
     "confidence": "HIGH",
-    "exam_terms": ["Mitosis", "Meiosis", "Daughter Cells", "Diploid", "Haploid"],
-    "title": "Haath par laga cut kuch din mein gayab kaise hota hai? | Cell Division #shorts",
+    "exam_terms": [
+      "Mitosis",
+      "Meiosis",
+      "Daughter Cells",
+      "Diploid",
+      "Haploid"
+    ],
+    "title": "How a Cut on Your Skin Heals Itself | Mitosis vs Meiosis #shorts",
     "thumbnail_text": "MITOSIS VS\nMEIOSIS",
     "lines_hi": [
       "Haath par laga chhota cut kuch hi din mein apne aap gayab kaise ho jaata hai?",
@@ -71,16 +150,107 @@
       "So whenever exams ask which division heals a wound, you know..."
     ],
     "visuals": [
-      null,
-      {"type": "flow", "title": "MITOSIS: REPAIR", "steps": ["1 Parent Cell", "DNA Copies", "Splits Equally", "2 Identical Cells"]},
-      {"type": "bars", "title": "DAUGHTER CELLS FORMED", "items": [{"label": "Mitosis", "value": 2, "display": "2 Cells"}, {"label": "Meiosis", "value": 4, "display": "4 Cells"}], "highlight": 1, "caption": "Mitosis = Diploid | Meiosis = Haploid"},
-      null,
-      {"type": "rule", "badge": "MEMORY RULE", "code": "M-2 / M-4", "points": ["Mitosis = 2 identical (growth)", "Meiosis = 4 haploid (gametes)", "Diploid -> Haploid"]},
-      null
+      {
+        "type": "hero",
+        "badge": "CLASS 9 BIOLOGY",
+        "title": "How Cuts Heal Automatically",
+        "subtitle": "Your skin runs a copy machine 24/7!",
+        "icon": "cell"
+      },
+      {
+        "type": "diagram",
+        "kind": "cell",
+        "title": "MITOSIS: 1 CELL → 2 IDENTICAL",
+        "labels": [
+          "Parent",
+          "DNA Copy",
+          "2 Diploid"
+        ],
+        "caption": "Growth & wound repair happen via Mitosis."
+      },
+      {
+        "type": "compare",
+        "title": "MITOSIS VS MEIOSIS",
+        "left": {
+          "label": "MITOSIS",
+          "tag": "2 CELLS",
+          "points": [
+            "Growth & wound repair",
+            "Identical diploid cells",
+            "1 division cycle"
+          ]
+        },
+        "right": {
+          "label": "MEIOSIS",
+          "tag": "4 CELLS",
+          "points": [
+            "Forms gametes only",
+            "Unique haploid cells",
+            "2 division cycles"
+          ]
+        },
+        "caption": "Know this difference for guaranteed board marks!"
+      },
+      {
+        "type": "bars",
+        "title": "DAUGHTER CELLS FORMED",
+        "items": [
+          {
+            "label": "Mitosis",
+            "value": 2,
+            "display": "2 Cells"
+          },
+          {
+            "label": "Meiosis",
+            "value": 4,
+            "display": "4 Cells"
+          }
+        ],
+        "highlight": 1,
+        "caption": "Mitosis keeps 2n | Meiosis halves to n"
+      },
+      {
+        "type": "rule",
+        "badge": "MEMORY RULE",
+        "code": "M-2 / M-4",
+        "points": [
+          "Mitosis = My Toes (2 cells)",
+          "Meiosis = Make Me (4 cells)",
+          "Diploid → Haploid"
+        ]
+      },
+      {
+        "type": "takeaway",
+        "badge": "BOARD READY",
+        "title": "Never Mix Them Up Again!",
+        "points": [
+          "Skin repair = Mitosis",
+          "Gamete formation = Meiosis",
+          "2 identical vs 4 haploid"
+        ],
+        "cta": "Subscribe to EduZonr for more biology visuals!"
+      }
     ],
-    "line_queries": ["biology microscope cell", "cell division animation", "dna helix glowing", "human skin macro", "science study notes", "laboratory microscope"],
-    "search_queries": ["cell division", "microscope biology"],
-    "tags": ["eduzonr", "class9science", "mitosis", "meiosis", "celldivision", "shorts"],
+    "line_queries": [
+      "biology microscope cell",
+      "cell division animation",
+      "dna helix glowing",
+      "human skin macro",
+      "science study notes",
+      "laboratory microscope"
+    ],
+    "search_queries": [
+      "cell division",
+      "microscope biology"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "mitosis",
+      "meiosis",
+      "celldivision",
+      "shorts"
+    ],
     "description": "Class 9 Science — Fundamental Unit of Life: Mitosis vs Meiosis in 45 seconds! Remember M-2 / M-4 for full marks."
   },
   {
@@ -93,8 +263,13 @@
     "emotion": "Surprise",
     "tone": "Friendly Tutor",
     "confidence": "HIGH",
-    "exam_terms": ["Distance", "Displacement", "Scalar", "Vector"],
-    "title": "10 km chalne ke baad bhi Displacement ZERO kaise? | Motion #shorts",
+    "exam_terms": [
+      "Distance",
+      "Displacement",
+      "Scalar",
+      "Vector"
+    ],
+    "title": "How You Walk 10 km With ZERO Displacement | Motion #shorts",
     "thumbnail_text": "10 KM WALK =\n0 DISPLACEMENT",
     "lines_hi": [
       "10 kilometer chalne ke baad bhi tumhari Displacement ZERO ho sakti hai — jaante ho kaise?",
@@ -113,16 +288,107 @@
       "That is why in any round trip, Distance grows, yet..."
     ],
     "visuals": [
-      {"type": "bars", "title": "ROUND TRIP COMPARISON", "items": [{"label": "Distance", "value": 10, "display": "10 km"}, {"label": "Displacement", "value": 0.2, "display": "0 km"}], "highlight": 1, "caption": "Same start & end point = ZERO!"},
-      null,
-      {"type": "flow", "title": "SHORTEST PATH RULE", "steps": ["Start Point", "Curved Path (Distance)", "Straight Line (Displacement)", "Return = 0"]},
-      null,
-      {"type": "rule", "badge": "EXAM TRICK", "code": "S vs V", "points": ["Distance = Scalar (+ always)", "Displacement = Vector (+, -, 0)", "Shortest straight line"]},
-      null
+      {
+        "type": "hero",
+        "badge": "CLASS 9 PHYSICS",
+        "title": "Walk 10 km → ZERO Displacement?",
+        "subtitle": "The trick every textbook loves to test.",
+        "icon": "vector"
+      },
+      {
+        "type": "diagram",
+        "kind": "vector",
+        "title": "PATH LENGTH VS SHORTEST LINE",
+        "labels": [
+          "Start",
+          "Distance",
+          "Displacement"
+        ],
+        "caption": "Curved path = Distance. Straight arrow = Displacement."
+      },
+      {
+        "type": "bars",
+        "title": "ROUND TRIP COMPARISON",
+        "items": [
+          {
+            "label": "Distance",
+            "value": 10,
+            "display": "10 km"
+          },
+          {
+            "label": "Displacement",
+            "value": 0.25,
+            "display": "0 km"
+          }
+        ],
+        "highlight": 1,
+        "caption": "Back at start point = ZERO displacement!"
+      },
+      {
+        "type": "compare",
+        "title": "SCALAR VS VECTOR",
+        "left": {
+          "label": "DISTANCE",
+          "tag": "SCALAR",
+          "points": [
+            "Magnitude only",
+            "Always positive",
+            "Total path length"
+          ]
+        },
+        "right": {
+          "label": "DISPLACEMENT",
+          "tag": "VECTOR",
+          "points": [
+            "Magnitude + direction",
+            "Can be +, -, or 0",
+            "Shortest straight line"
+          ]
+        },
+        "caption": "Round trip: Distance grows, Displacement = 0!"
+      },
+      {
+        "type": "rule",
+        "badge": "EXAM TRICK",
+        "code": "D-S / D-V",
+        "points": [
+          "Distance = Scalar (+ always)",
+          "Displacement = Vector (+, -, 0)",
+          "Same start & end = 0"
+        ]
+      },
+      {
+        "type": "takeaway",
+        "badge": "PHYSICS HACK",
+        "title": "Master Motion Questions!",
+        "points": [
+          "Check start vs end point",
+          "Curved length = Distance",
+          "Straight vector = Displacement"
+        ],
+        "cta": "Subscribe to EduZonr for daily physics shorts!"
+      }
     ],
-    "line_queries": ["running track aerial", "walking city park", "straight road compass", "stopwatch athletics", "physics notebook", "runner finish line"],
-    "search_queries": ["running track", "compass map"],
-    "tags": ["eduzonr", "class9science", "motion", "distance", "displacement", "shorts"],
+    "line_queries": [
+      "running track aerial",
+      "walking city park",
+      "straight road compass",
+      "stopwatch athletics",
+      "physics notebook",
+      "runner finish line"
+    ],
+    "search_queries": [
+      "running track",
+      "compass map"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "motion",
+      "distance",
+      "displacement",
+      "shorts"
+    ],
     "description": "Class 9 Science — Motion: Distance vs Displacement explained visually with Scalar/Vector exam trick!"
   },
   {
@@ -135,8 +401,13 @@
     "emotion": "Curiosity",
     "tone": "Friendly Tutor",
     "confidence": "HIGH",
-    "exam_terms": ["Inertia", "Newton's First Law", "Balanced Force", "Unbalanced Force"],
-    "title": "Bus achanak rukte hi hum aage kyun girte hain? | Inertia #shorts",
+    "exam_terms": [
+      "Inertia",
+      "Newton's First Law",
+      "Balanced Force",
+      "Unbalanced Force"
+    ],
+    "title": "Why You Lurch Forward When a Bus Stops | Inertia #shorts",
     "thumbnail_text": "WHY YOU FALL\nFORWARD",
     "lines_hi": [
       "Chalti bus mein jaise hi driver brake lagata hai, hum sab aage kyun jhuk jaate hain?",
@@ -156,15 +427,58 @@
     ],
     "visuals": [
       null,
-      {"type": "flow", "title": "BRAKE JERK PHYSICS", "steps": ["Bus Moving", "Brakes Stop Floor", "Body Keeps Moving", "Inertia Forward!"]},
+      {
+        "type": "flow",
+        "title": "BRAKE JERK PHYSICS",
+        "steps": [
+          "Bus Moving",
+          "Brakes Stop Floor",
+          "Body Keeps Moving",
+          "Inertia Forward!"
+        ]
+      },
       null,
-      {"type": "stat", "badge": "CORE LAW", "value": 1, "prefix": "LAW #", "suffix": "", "label": "Newton's First Law", "sub": "Also called the Law of Inertia", "fill": 0.9},
-      {"type": "rule", "badge": "MEMORY RULE", "code": "M -> I", "points": ["More Mass = More Inertia", "Balanced Force = No change", "Unbalanced Force = Motion change"]},
+      {
+        "type": "stat",
+        "badge": "CORE LAW",
+        "value": 1,
+        "prefix": "LAW #",
+        "suffix": "",
+        "label": "Newton's First Law",
+        "sub": "Also called the Law of Inertia",
+        "fill": 0.9
+      },
+      {
+        "type": "rule",
+        "badge": "MEMORY RULE",
+        "code": "M -> I",
+        "points": [
+          "More Mass = More Inertia",
+          "Balanced Force = No change",
+          "Unbalanced Force = Motion change"
+        ]
+      },
       null
     ],
-    "line_queries": ["city bus traffic braking", "passenger inside bus", "heavy truck highway", "bicycle riding street", "physics classroom", "subway train moving"],
-    "search_queries": ["city bus moving", "highway truck"],
-    "tags": ["eduzonr", "class9science", "inertia", "newtonslaw", "shorts"],
+    "line_queries": [
+      "city bus traffic braking",
+      "passenger inside bus",
+      "heavy truck highway",
+      "bicycle riding street",
+      "physics classroom",
+      "subway train moving"
+    ],
+    "search_queries": [
+      "city bus moving",
+      "highway truck"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "inertia",
+      "newtonslaw",
+      "shorts"
+    ],
     "description": "Class 9 Science — Force & Laws of Motion: Bus brake analogy explains Inertia & Newton's First Law forever!"
   },
   {
@@ -177,8 +491,13 @@
     "emotion": "Awe",
     "tone": "Cosmic Guide",
     "confidence": "HIGH",
-    "exam_terms": ["Mass", "Weight", "W = mg", "Acceleration due to gravity"],
-    "title": "Chaand par jaate hi tumhara Weight 6 guna kam kaise? | Gravitation #shorts",
+    "exam_terms": [
+      "Mass",
+      "Weight",
+      "W = mg",
+      "Acceleration due to gravity"
+    ],
+    "title": "Why You Weigh 6x Less on the Moon | Gravitation #shorts",
     "thumbnail_text": "1/6th WEIGHT\nON THE MOON",
     "lines_hi": [
       "Earth par 60 kg dikhne wala insaan chaand par sirf 10 kg ka weight dikhata hai — par body gayab nahi hui!",
@@ -197,16 +516,67 @@
       "If an exam asks your Mass on the Moon, never divide by 6 — because..."
     ],
     "visuals": [
-      {"type": "bars", "title": "WEIGHT ON EARTH VS MOON", "items": [{"label": "Earth (600 N)", "value": 600, "display": "600 N"}, {"label": "Moon (100 N)", "value": 100, "display": "100 N"}], "highlight": 1, "caption": "Mass stays 60 kg in BOTH places!"},
+      {
+        "type": "bars",
+        "title": "WEIGHT ON EARTH VS MOON",
+        "items": [
+          {
+            "label": "Earth (600 N)",
+            "value": 600,
+            "display": "600 N"
+          },
+          {
+            "label": "Moon (100 N)",
+            "value": 100,
+            "display": "100 N"
+          }
+        ],
+        "highlight": 1,
+        "caption": "Mass stays 60 kg in BOTH places!"
+      },
       null,
-      {"type": "stat", "badge": "EXAM FORMULA", "value": 6, "prefix": "1/", "suffix": "x", "label": "Moon Gravity Ratio", "sub": "Weight = m × g (measured in Newton)", "fill": 0.65},
+      {
+        "type": "stat",
+        "badge": "EXAM FORMULA",
+        "value": 6,
+        "prefix": "1/",
+        "suffix": "x",
+        "label": "Moon Gravity Ratio",
+        "sub": "Weight = m × g (measured in Newton)",
+        "fill": 0.65
+      },
       null,
-      {"type": "rule", "badge": "TRAP CHECK", "code": "M vs W", "points": ["Mass = Constant (kg)", "Weight = m × g (Newton)", "Moon W = Earth W ÷ 6"]},
+      {
+        "type": "rule",
+        "badge": "TRAP CHECK",
+        "code": "M vs W",
+        "points": [
+          "Mass = Constant (kg)",
+          "Weight = m × g (Newton)",
+          "Moon W = Earth W ÷ 6"
+        ]
+      },
       null
     ],
-    "line_queries": ["astronaut walking moon", "planet earth space", "galaxy stars nebula", "moon surface craters", "weighing scale", "space rocket launch"],
-    "search_queries": ["moon surface", "astronaut space"],
-    "tags": ["eduzonr", "class9science", "gravitation", "massvsweight", "shorts"],
+    "line_queries": [
+      "astronaut walking moon",
+      "planet earth space",
+      "galaxy stars nebula",
+      "moon surface craters",
+      "weighing scale",
+      "space rocket launch"
+    ],
+    "search_queries": [
+      "moon surface",
+      "astronaut space"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "gravitation",
+      "massvsweight",
+      "shorts"
+    ],
     "description": "Class 9 Science — Gravitation: Why Weight drops to 1/6th on the Moon while Mass stays constant (W = mg)."
   },
   {
@@ -219,8 +589,12 @@
     "emotion": "Wonder",
     "tone": "Cosmic Guide",
     "confidence": "HIGH",
-    "exam_terms": ["Mole", "Avogadro Number", "Molar Mass"],
-    "title": "Ek chammach paani mein kitne molecules hote hain? | Mole Concept #shorts",
+    "exam_terms": [
+      "Mole",
+      "Avogadro Number",
+      "Molar Mass"
+    ],
+    "title": "How Many Molecules Fit in One Spoon of Water? | Mole Concept #shorts",
     "thumbnail_text": "6.022 × 10²³\nCOUNTING ATOMS",
     "lines_hi": [
       "Ek chammach paani mein jitne molecules hote hain — agar gino toh tumhari zindagi chhoti pad jaayegi!",
@@ -240,15 +614,58 @@
     ],
     "visuals": [
       null,
-      {"type": "stat", "badge": "AVOGADRO NUMBER", "value": 6.022, "decimals": 3, "suffix": "×10²³", "label": "Particles In 1 Mole", "sub": "Just like 1 dozen = 12 items", "fill": 0.95},
-      {"type": "flow", "title": "UNIT ANALOGY", "steps": ["1 Pair = 2", "1 Dozen = 12", "1 Mole =", "6.022×10²³"]},
+      {
+        "type": "stat",
+        "badge": "AVOGADRO NUMBER",
+        "value": 6.022,
+        "decimals": 3,
+        "suffix": "×10²³",
+        "label": "Particles In 1 Mole",
+        "sub": "Just like 1 dozen = 12 items",
+        "fill": 0.95
+      },
+      {
+        "type": "flow",
+        "title": "UNIT ANALOGY",
+        "steps": [
+          "1 Pair = 2",
+          "1 Dozen = 12",
+          "1 Mole =",
+          "6.022×10²³"
+        ]
+      },
       null,
-      {"type": "rule", "badge": "GOLDEN FORMULA", "code": "n = m / M", "points": ["n = Number of moles", "m = Given mass (g)", "M = Molar mass (g/mol)"]},
+      {
+        "type": "rule",
+        "badge": "GOLDEN FORMULA",
+        "code": "n = m / M",
+        "points": [
+          "n = Number of moles",
+          "m = Given mass (g)",
+          "M = Molar mass (g/mol)"
+        ]
+      },
       null
     ],
-    "line_queries": ["water drop spoon closeup", "atoms glowing abstract", "chemistry beaker lab", "deep galaxy stars", "scientific calculator", "chemistry formulas"],
-    "search_queries": ["water droplet", "atoms space"],
-    "tags": ["eduzonr", "class9science", "moleconcept", "avogadro", "shorts"],
+    "line_queries": [
+      "water drop spoon closeup",
+      "atoms glowing abstract",
+      "chemistry beaker lab",
+      "deep galaxy stars",
+      "scientific calculator",
+      "chemistry formulas"
+    ],
+    "search_queries": [
+      "water droplet",
+      "atoms space"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "moleconcept",
+      "avogadro",
+      "shorts"
+    ],
     "description": "Class 9 Science — Atoms & Molecules: Understand 1 Mole & Avogadro Number (6.022 × 10²³) effortlessly!"
   },
   {
@@ -261,8 +678,13 @@
     "emotion": "Confidence",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Plant Cell", "Animal Cell", "Prokaryotic Cell", "Distance-Time Graph"],
-    "title": "Class 9 Science ke 3 Diagrams jo exam mein pakke aate hain! #shorts",
+    "exam_terms": [
+      "Plant Cell",
+      "Animal Cell",
+      "Prokaryotic Cell",
+      "Distance-Time Graph"
+    ],
+    "title": "3 Class 9 Science Diagrams Guaranteed in Exams! #shorts",
     "thumbnail_text": "TOP 3 CLASS 9\nDIAGRAMS",
     "lines_hi": [
       "Class 9 Science ke yeh 3 diagrams agar achhe se practice kar liye, toh 9 marks almost pakke samjho!",
@@ -281,16 +703,81 @@
       "Watch our Week 1 Long Revision video to lock in all 7 chapters!"
     ],
     "visuals": [
-      {"type": "stat", "badge": "EXAM SPRINT", "value": 3, "prefix": "TOP ", "suffix": "", "label": "High-Yield Class 9 Diagrams", "sub": "Easy scoring with neat labels", "fill": 0.9},
-      {"type": "bars", "title": "PLANT VS ANIMAL KEY PARTS", "items": [{"label": "Cell Wall", "value": 100, "display": "Plant"}, {"label": "Big Vacuole", "value": 90, "display": "Plant"}, {"label": "Centriole", "value": 80, "display": "Animal"}], "highlight": 0, "caption": "Write differences clearly in table form"},
-      {"type": "flow", "title": "DISTANCE-TIME GRAPH", "steps": ["Flat Line = Rest", "Straight Slope = Uniform", "Curved Line = Non-Uniform", "Slope = Speed"]},
+      {
+        "type": "stat",
+        "badge": "EXAM SPRINT",
+        "value": 3,
+        "prefix": "TOP ",
+        "suffix": "",
+        "label": "High-Yield Class 9 Diagrams",
+        "sub": "Easy scoring with neat labels",
+        "fill": 0.9
+      },
+      {
+        "type": "bars",
+        "title": "PLANT VS ANIMAL KEY PARTS",
+        "items": [
+          {
+            "label": "Cell Wall",
+            "value": 100,
+            "display": "Plant"
+          },
+          {
+            "label": "Big Vacuole",
+            "value": 90,
+            "display": "Plant"
+          },
+          {
+            "label": "Centriole",
+            "value": 80,
+            "display": "Animal"
+          }
+        ],
+        "highlight": 0,
+        "caption": "Write differences clearly in table form"
+      },
+      {
+        "type": "flow",
+        "title": "DISTANCE-TIME GRAPH",
+        "steps": [
+          "Flat Line = Rest",
+          "Straight Slope = Uniform",
+          "Curved Line = Non-Uniform",
+          "Slope = Speed"
+        ]
+      },
       null,
-      {"type": "rule", "badge": "LABEL RULE", "code": "P-R-T", "points": ["Pencil neat outlines", "Right-side straight labels", "Title under every diagram"]},
+      {
+        "type": "rule",
+        "badge": "LABEL RULE",
+        "code": "P-R-T",
+        "points": [
+          "Pencil neat outlines",
+          "Right-side straight labels",
+          "Title under every diagram"
+        ]
+      },
       null
     ],
-    "line_queries": ["student drawing notebook", "microscope plant cell", "science exam writing", "graph paper ruler", "study desk lamp", "school classroom"],
-    "search_queries": ["student studying", "science diagram"],
-    "tags": ["eduzonr", "class9science", "diagrams", "examtips", "shorts"],
+    "line_queries": [
+      "student drawing notebook",
+      "microscope plant cell",
+      "science exam writing",
+      "graph paper ruler",
+      "study desk lamp",
+      "school classroom"
+    ],
+    "search_queries": [
+      "student studying",
+      "science diagram"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "diagrams",
+      "examtips",
+      "shorts"
+    ],
     "description": "Week 1 Wrap-Up: Top 3 Class 9 Science diagrams (Plant/Animal Cell, Prokaryotic Cell, Distance-Time Graph) + neat labeling rule!"
   },
   {
@@ -303,8 +790,13 @@
     "emotion": "Surprise",
     "tone": "Friendly Tutor",
     "confidence": "HIGH",
-    "exam_terms": ["Oxidation", "Reduction", "Redox Reaction", "Exothermic"],
-    "title": "Lohe par zang aur kela kaala padna — dono ek hi reaction hain! | Redox #shorts",
+    "exam_terms": [
+      "Oxidation",
+      "Reduction",
+      "Redox Reaction",
+      "Exothermic"
+    ],
+    "title": "Rusting Iron & Browning Bananas Share ONE Reaction | Redox #shorts",
     "thumbnail_text": "OXIDATION &\nREDUCTION",
     "lines_hi": [
       "Lohe par zang lagna aur kata hua kela kaala padna — dono ke peeche ek hi hidden reaction kaam karti hai!",
@@ -324,15 +816,57 @@
     ],
     "visuals": [
       null,
-      {"type": "flow", "title": "REDOX REACTION", "steps": ["Gain O₂ = Oxidation", "Lose O₂ = Reduction", "Both Together =", "REDOX!"]},
+      {
+        "type": "flow",
+        "title": "REDOX REACTION",
+        "steps": [
+          "Gain O₂ = Oxidation",
+          "Lose O₂ = Reduction",
+          "Both Together =",
+          "REDOX!"
+        ]
+      },
       null,
-      {"type": "stat", "badge": "EXAM EQUATION", "value": 2, "suffix": " in 1", "label": "Redox = Red + Ox", "sub": "Example: CuO + H₂ → Cu + H₂O", "fill": 0.85},
-      {"type": "rule", "badge": "MEMORY TRICK", "code": "OIL RIG", "points": ["Oxidation Is Loss (e⁻) / +O₂", "Reduction Is Gain (e⁻) / -O₂", "Heat out = Exothermic"]},
+      {
+        "type": "stat",
+        "badge": "EXAM EQUATION",
+        "value": 2,
+        "suffix": " in 1",
+        "label": "Redox = Red + Ox",
+        "sub": "Example: CuO + H₂ → Cu + H₂O",
+        "fill": 0.85
+      },
+      {
+        "type": "rule",
+        "badge": "MEMORY TRICK",
+        "code": "OIL RIG",
+        "points": [
+          "Oxidation Is Loss (e⁻) / +O₂",
+          "Reduction Is Gain (e⁻) / -O₂",
+          "Heat out = Exothermic"
+        ]
+      },
       null
     ],
-    "line_queries": ["rusty iron metal closeup", "sliced banana apple brown", "chemistry lab reaction", "fire flame exothermic", "study notes desk", "test tubes glowing"],
-    "search_queries": ["rusty iron", "chemistry reaction"],
-    "tags": ["eduzonr", "class10science", "redox", "oxidation", "shorts"],
+    "line_queries": [
+      "rusty iron metal closeup",
+      "sliced banana apple brown",
+      "chemistry lab reaction",
+      "fire flame exothermic",
+      "study notes desk",
+      "test tubes glowing"
+    ],
+    "search_queries": [
+      "rusty iron",
+      "chemistry reaction"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "redox",
+      "oxidation",
+      "shorts"
+    ],
     "description": "Class 10 Science — Chemical Reactions & Equations: Rusting, Oxidation, Reduction & Redox with the OIL RIG trick!"
   },
   {
@@ -345,7 +879,13 @@
     "emotion": "Awe",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Right Atrium", "Left Atrium", "Ventricle", "Aorta", "Double Circulation"],
+    "exam_terms": [
+      "Right Atrium",
+      "Left Atrium",
+      "Ventricle",
+      "Aorta",
+      "Double Circulation"
+    ],
     "title": "Human Heart 4 chambers mein blood Double Pump kaise karta hai? #shorts",
     "thumbnail_text": "DOUBLE\nCIRCULATION",
     "lines_hi": [
@@ -365,16 +905,75 @@
       "Always draw directional arrows in the diagram, because examiners check..."
     ],
     "visuals": [
-      {"type": "stat", "badge": "CLASS 10 HIGH-YIELD", "value": 4, "suffix": " Chambers", "label": "Human Heart Pump", "sub": "2 Atria (top) + 2 Ventricles (bottom)", "fill": 0.9},
-      {"type": "flow", "title": "DOUBLE CIRCULATION", "steps": ["Body → Right Side", "Right → Lungs (O₂)", "Lungs → Left Side", "Left → Aorta → Body"]},
+      {
+        "type": "stat",
+        "badge": "CLASS 10 HIGH-YIELD",
+        "value": 4,
+        "suffix": " Chambers",
+        "label": "Human Heart Pump",
+        "sub": "2 Atria (top) + 2 Ventricles (bottom)",
+        "fill": 0.9
+      },
+      {
+        "type": "flow",
+        "title": "DOUBLE CIRCULATION",
+        "steps": [
+          "Body → Right Side",
+          "Right → Lungs (O₂)",
+          "Lungs → Left Side",
+          "Left → Aorta → Body"
+        ]
+      },
       null,
-      {"type": "bars", "title": "WALL THICKNESS", "items": [{"label": "Atria", "value": 35, "display": "Thin"}, {"label": "Ventricles", "value": 95, "display": "Thick"}], "highlight": 1, "caption": "High pumping pressure needs thicker walls"},
-      {"type": "rule", "badge": "MEMORY RULE", "code": "R-L / A", "points": ["Right = Deoxygenated -> Lungs", "Left = Oxygenated -> Body", "Aorta = Largest artery"]},
+      {
+        "type": "bars",
+        "title": "WALL THICKNESS",
+        "items": [
+          {
+            "label": "Atria",
+            "value": 35,
+            "display": "Thin"
+          },
+          {
+            "label": "Ventricles",
+            "value": 95,
+            "display": "Thick"
+          }
+        ],
+        "highlight": 1,
+        "caption": "High pumping pressure needs thicker walls"
+      },
+      {
+        "type": "rule",
+        "badge": "MEMORY RULE",
+        "code": "R-L / A",
+        "points": [
+          "Right = Deoxygenated -> Lungs",
+          "Left = Oxygenated -> Body",
+          "Aorta = Largest artery"
+        ]
+      },
       null
     ],
-    "line_queries": ["human heart beating medical", "blood cells flowing", "lungs breathing medical", "doctor stethoscope", "biology textbook", "heartbeat monitor"],
-    "search_queries": ["human heart", "blood cells"],
-    "tags": ["eduzonr", "class10science", "humanheart", "doublecirculation", "shorts"],
+    "line_queries": [
+      "human heart beating medical",
+      "blood cells flowing",
+      "lungs breathing medical",
+      "doctor stethoscope",
+      "biology textbook",
+      "heartbeat monitor"
+    ],
+    "search_queries": [
+      "human heart",
+      "blood cells"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "humanheart",
+      "doublecirculation",
+      "shorts"
+    ],
     "description": "Class 10 Science — Life Processes: Human Heart & Double Circulation explained with the R-L / A exam trick!"
   },
   {
@@ -387,7 +986,12 @@
     "emotion": "Surprise",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Nephron", "Glomerulus", "Bowman's Capsule", "Reabsorption"],
+    "exam_terms": [
+      "Nephron",
+      "Glomerulus",
+      "Bowman's Capsule",
+      "Reabsorption"
+    ],
     "title": "Tumhari kidney ek din mein blood ko 50 baar kaise filter karti hai? | Nephron #shorts",
     "thumbnail_text": "1 MILLION\nTINY FILTERS",
     "lines_hi": [
@@ -407,16 +1011,58 @@
       "Nail these 4 labeled steps and your 3-mark board answer is..."
     ],
     "visuals": [
-      {"type": "stat", "badge": "DAILY FILTRATION", "value": 50, "suffix": "×/day", "label": "Blood Filtered By Kidneys", "sub": "~1 million Nephrons per kidney", "fill": 0.88},
+      {
+        "type": "stat",
+        "badge": "DAILY FILTRATION",
+        "value": 50,
+        "suffix": "×/day",
+        "label": "Blood Filtered By Kidneys",
+        "sub": "~1 million Nephrons per kidney",
+        "fill": 0.88
+      },
       null,
-      {"type": "flow", "title": "NEPHRON 4-STEP FLOW", "steps": ["Glomerulus", "Bowman's Capsule", "Reabsorption", "Collecting Duct"]},
+      {
+        "type": "flow",
+        "title": "NEPHRON 4-STEP FLOW",
+        "steps": [
+          "Glomerulus",
+          "Bowman's Capsule",
+          "Reabsorption",
+          "Collecting Duct"
+        ]
+      },
       null,
-      {"type": "rule", "badge": "MEMORY RULE", "code": "G-B-R-U", "points": ["Glomerulus filters blood", "Bowman's Capsule catches it", "Reabsorption saves glucose/water"]},
+      {
+        "type": "rule",
+        "badge": "MEMORY RULE",
+        "code": "G-B-R-U",
+        "points": [
+          "Glomerulus filters blood",
+          "Bowman's Capsule catches it",
+          "Reabsorption saves glucose/water"
+        ]
+      },
       null
     ],
-    "line_queries": ["medical water filtration", "microscopic cells blue", "clean drinking water", "science lab microscope", "biology notebook", "medical diagram"],
-    "search_queries": ["water filter", "microscope cells"],
-    "tags": ["eduzonr", "class10science", "nephron", "lifeprocesses", "shorts"],
+    "line_queries": [
+      "medical water filtration",
+      "microscopic cells blue",
+      "clean drinking water",
+      "science lab microscope",
+      "biology notebook",
+      "medical diagram"
+    ],
+    "search_queries": [
+      "water filter",
+      "microscope cells"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "nephron",
+      "lifeprocesses",
+      "shorts"
+    ],
     "description": "Class 10 Science — Life Processes: How the Nephron filters blood 50 times/day + the G-B-R-U memory flow!"
   },
   {
@@ -429,7 +1075,12 @@
     "emotion": "Confidence",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Convex Lens", "Principal Focus", "Optical Centre", "Real & Inverted"],
+    "exam_terms": [
+      "Convex Lens",
+      "Principal Focus",
+      "Optical Centre",
+      "Real & Inverted"
+    ],
     "title": "Convex Lens ke 2 rays — aur board ka 3-mark diagram ready! #shorts",
     "thumbnail_text": "2 RAYS =\n3 FULL MARKS",
     "lines_hi": [
@@ -449,16 +1100,59 @@
       "Always mark arrowheads on every ray — examiners award full marks for..."
     ],
     "visuals": [
-      {"type": "stat", "badge": "RAY SHORTCUT", "value": 2, "prefix": "JUST ", "suffix": " RAYS", "label": "Draw Any Convex Lens Image", "sub": "Parallel -> Focus | Optical Centre -> Straight", "fill": 0.9},
-      {"type": "flow", "title": "2-RAY CONSTRUCTION", "steps": ["Ray 1: Parallel → F2", "Ray 2: Straight via O", "Intersection Point", "Image Formed!"]},
+      {
+        "type": "stat",
+        "badge": "RAY SHORTCUT",
+        "value": 2,
+        "prefix": "JUST ",
+        "suffix": " RAYS",
+        "label": "Draw Any Convex Lens Image",
+        "sub": "Parallel -> Focus | Optical Centre -> Straight",
+        "fill": 0.9
+      },
+      {
+        "type": "flow",
+        "title": "2-RAY CONSTRUCTION",
+        "steps": [
+          "Ray 1: Parallel → F2",
+          "Ray 2: Straight via O",
+          "Intersection Point",
+          "Image Formed!"
+        ]
+      },
       null,
       null,
-      {"type": "rule", "badge": "ONLY EXCEPTION", "code": "F1 ↔ O", "points": ["Between F1 and O = Virtual", "Everywhere else = Real & Inverted", "Always draw arrowheads!"]},
+      {
+        "type": "rule",
+        "badge": "ONLY EXCEPTION",
+        "code": "F1 ↔ O",
+        "points": [
+          "Between F1 and O = Virtual",
+          "Everywhere else = Real & Inverted",
+          "Always draw arrowheads!"
+        ]
+      },
       null
     ],
-    "line_queries": ["magnifying glass sunlight", "optical lens camera", "prism light rays", "laser beam physics", "geometry ruler drawing", "glass refraction"],
-    "search_queries": ["optical lens", "light refraction"],
-    "tags": ["eduzonr", "class10science", "convexlens", "raydiagram", "shorts"],
+    "line_queries": [
+      "magnifying glass sunlight",
+      "optical lens camera",
+      "prism light rays",
+      "laser beam physics",
+      "geometry ruler drawing",
+      "glass refraction"
+    ],
+    "search_queries": [
+      "optical lens",
+      "light refraction"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "convexlens",
+      "raydiagram",
+      "shorts"
+    ],
     "description": "Class 10 Science — Light: Master all Convex Lens ray diagrams using just 2 simple rules!"
   },
   {
@@ -471,7 +1165,13 @@
     "emotion": "Curiosity",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Cornea", "Pupil", "Retina", "Myopia", "Hypermetropia"],
+    "exam_terms": [
+      "Cornea",
+      "Pupil",
+      "Retina",
+      "Myopia",
+      "Hypermetropia"
+    ],
     "title": "Aankh camera se better kyun hai — aur chashma kyun lagta hai? #shorts",
     "thumbnail_text": "MYOPIA VS\nHYPERMETROPIA",
     "lines_hi": [
@@ -492,15 +1192,71 @@
     ],
     "visuals": [
       null,
-      {"type": "flow", "title": "LIGHT PATH IN EYE", "steps": ["Cornea", "Pupil (Light Control)", "Eye Lens", "Retina (Image)"]},
-      {"type": "bars", "title": "EYE DEFECT FOCUS", "items": [{"label": "Myopia", "value": 70, "display": "In Front"}, {"label": "Normal", "value": 100, "display": "On Retina"}, {"label": "Hyper.", "value": 130, "display": "Behind"}], "highlight": 1, "caption": "Myopia = Concave | Hypermetropia = Convex"},
+      {
+        "type": "flow",
+        "title": "LIGHT PATH IN EYE",
+        "steps": [
+          "Cornea",
+          "Pupil (Light Control)",
+          "Eye Lens",
+          "Retina (Image)"
+        ]
+      },
+      {
+        "type": "bars",
+        "title": "EYE DEFECT FOCUS",
+        "items": [
+          {
+            "label": "Myopia",
+            "value": 70,
+            "display": "In Front"
+          },
+          {
+            "label": "Normal",
+            "value": 100,
+            "display": "On Retina"
+          },
+          {
+            "label": "Hyper.",
+            "value": 130,
+            "display": "Behind"
+          }
+        ],
+        "highlight": 1,
+        "caption": "Myopia = Concave | Hypermetropia = Convex"
+      },
       null,
-      {"type": "rule", "badge": "NO-CONFUSION RULE", "code": "M-C / H-X", "points": ["Myopia -> Concave lens", "Hypermetropia -> Convex lens", "Retina gets Real & Inverted"]},
+      {
+        "type": "rule",
+        "badge": "NO-CONFUSION RULE",
+        "code": "M-C / H-X",
+        "points": [
+          "Myopia -> Concave lens",
+          "Hypermetropia -> Convex lens",
+          "Retina gets Real & Inverted"
+        ]
+      },
       null
     ],
-    "line_queries": ["human eye macro iris", "eyeglasses reading book", "camera lens focus", "optometrist eye test", "light rays lens", "student studying glasses"],
-    "search_queries": ["human eye macro", "eyeglasses focus"],
-    "tags": ["eduzonr", "class10science", "humaneye", "myopia", "shorts"],
+    "line_queries": [
+      "human eye macro iris",
+      "eyeglasses reading book",
+      "camera lens focus",
+      "optometrist eye test",
+      "light rays lens",
+      "student studying glasses"
+    ],
+    "search_queries": [
+      "human eye macro",
+      "eyeglasses focus"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "humaneye",
+      "myopia",
+      "shorts"
+    ],
     "description": "Class 10 Science — The Human Eye: Myopia vs Hypermetropia & lens correction made unforgettable with M-C / H-X!"
   },
   {
@@ -513,7 +1269,11 @@
     "emotion": "Surprise",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Solenoid", "Right-Hand Thumb Rule", "Closed Magnetic Field Lines"],
+    "exam_terms": [
+      "Solenoid",
+      "Right-Hand Thumb Rule",
+      "Closed Magnetic Field Lines"
+    ],
     "title": "Sirf ek coiled wire ko bar magnet kaise bana sakte hain? | Solenoid #shorts",
     "thumbnail_text": "WIRE TO\nBAR MAGNET",
     "lines_hi": [
@@ -534,15 +1294,58 @@
     ],
     "visuals": [
       null,
-      {"type": "flow", "title": "SOLENOID TO MAGNET", "steps": ["Coiled Copper Wire", "Pass DC Current", "Uniform Field Inside", "North & South Poles!"]},
-      {"type": "stat", "badge": "CORE RULE", "value": 0, "prefix": "", "suffix": " Crossings", "label": "Field Lines Never Intersect", "sub": "Always form closed continuous loops", "fill": 0.95},
+      {
+        "type": "flow",
+        "title": "SOLENOID TO MAGNET",
+        "steps": [
+          "Coiled Copper Wire",
+          "Pass DC Current",
+          "Uniform Field Inside",
+          "North & South Poles!"
+        ]
+      },
+      {
+        "type": "stat",
+        "badge": "CORE RULE",
+        "value": 0,
+        "prefix": "",
+        "suffix": " Crossings",
+        "label": "Field Lines Never Intersect",
+        "sub": "Always form closed continuous loops",
+        "fill": 0.95
+      },
       null,
-      {"type": "rule", "badge": "RIGHT-HAND RULE", "code": "T-C / F-M", "points": ["Thumb = Current direction", "Fingers = Magnetic field", "Inside solenoid = Uniform"]},
+      {
+        "type": "rule",
+        "badge": "RIGHT-HAND RULE",
+        "code": "T-C / F-M",
+        "points": [
+          "Thumb = Current direction",
+          "Fingers = Magnetic field",
+          "Inside solenoid = Uniform"
+        ]
+      },
       null
     ],
-    "line_queries": ["copper wire coil macro", "electric magnet spark", "compass needle moving", "industrial magnet crane", "electricity circuit lab", "physics experiment"],
-    "search_queries": ["copper wire coil", "compass magnet"],
-    "tags": ["eduzonr", "class10science", "solenoid", "magnetism", "shorts"],
+    "line_queries": [
+      "copper wire coil macro",
+      "electric magnet spark",
+      "compass needle moving",
+      "industrial magnet crane",
+      "electricity circuit lab",
+      "physics experiment"
+    ],
+    "search_queries": [
+      "copper wire coil",
+      "compass magnet"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "solenoid",
+      "magnetism",
+      "shorts"
+    ],
     "description": "Class 10 Science — Magnetic Effects of Electric Current: Solenoid, Right-Hand Thumb Rule & closed field lines!"
   },
   {
@@ -555,8 +1358,14 @@
     "emotion": "Confidence",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "exam_terms": ["Human Heart", "Nephron", "Human Eye", "Convex Lens", "Solenoid"],
-    "title": "Board exam se pehle ye 5 Science Diagrams zaroor revise karna! #shorts",
+    "exam_terms": [
+      "Human Heart",
+      "Nephron",
+      "Human Eye",
+      "Convex Lens",
+      "Solenoid"
+    ],
+    "title": "5 Class 10 Science Formulas You Cannot Miss! #shorts",
     "thumbnail_text": "TOP 5 BOARD\nDIAGRAMS",
     "lines_hi": [
       "Board exam se pehle Class 10 Science ke yeh 5 high-scoring diagrams zaroor revise kar lena!",
@@ -575,16 +1384,81 @@
       "Save this Short and watch our Week 2 Long Revision video to master all 7!"
     ],
     "visuals": [
-      {"type": "stat", "badge": "BOARD SPRINT", "value": 5, "prefix": "TOP ", "suffix": "", "label": "Class 10 Science Diagrams", "sub": "Highest repeat frequency", "fill": 0.95},
-      {"type": "bars", "title": "DIAGRAM PRIORITY MAP", "items": [{"label": "Bio (2)", "value": 85, "display": "Heart/Nephron"}, {"label": "Light (2)", "value": 90, "display": "Lens/Eye"}, {"label": "Mag (1)", "value": 75, "display": "Solenoid"}], "highlight": 1, "caption": "Clean labels win half the marks!"},
-      {"type": "flow", "title": "5-DAY DRAWING PLAN", "steps": ["Day 1: Heart", "Day 2: Nephron", "Day 3: Lens & Eye", "Day 4-5: Solenoid"]},
+      {
+        "type": "stat",
+        "badge": "BOARD SPRINT",
+        "value": 5,
+        "prefix": "TOP ",
+        "suffix": "",
+        "label": "Class 10 Science Diagrams",
+        "sub": "Highest repeat frequency",
+        "fill": 0.95
+      },
+      {
+        "type": "bars",
+        "title": "DIAGRAM PRIORITY MAP",
+        "items": [
+          {
+            "label": "Bio (2)",
+            "value": 85,
+            "display": "Heart/Nephron"
+          },
+          {
+            "label": "Light (2)",
+            "value": 90,
+            "display": "Lens/Eye"
+          },
+          {
+            "label": "Mag (1)",
+            "value": 75,
+            "display": "Solenoid"
+          }
+        ],
+        "highlight": 1,
+        "caption": "Clean labels win half the marks!"
+      },
+      {
+        "type": "flow",
+        "title": "5-DAY DRAWING PLAN",
+        "steps": [
+          "Day 1: Heart",
+          "Day 2: Nephron",
+          "Day 3: Lens & Eye",
+          "Day 4-5: Solenoid"
+        ]
+      },
       null,
-      {"type": "rule", "badge": "EXAM CHECKLIST", "code": "L-A-T", "points": ["Labels aligned cleanly", "Arrows on rays & blood", "Title below every figure"]},
+      {
+        "type": "rule",
+        "badge": "EXAM CHECKLIST",
+        "code": "L-A-T",
+        "points": [
+          "Labels aligned cleanly",
+          "Arrows on rays & blood",
+          "Title below every figure"
+        ]
+      },
       null
     ],
-    "line_queries": ["exam checklist desk", "student sketching diagram", "science books stack", "stopwatch study", "graduation cap success", "classroom board"],
-    "search_queries": ["exam study desk", "science books"],
-    "tags": ["eduzonr", "class10science", "boardexam", "diagrams", "shorts"],
+    "line_queries": [
+      "exam checklist desk",
+      "student sketching diagram",
+      "science books stack",
+      "stopwatch study",
+      "graduation cap success",
+      "classroom board"
+    ],
+    "search_queries": [
+      "exam study desk",
+      "science books"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "boardexam",
+      "diagrams",
+      "shorts"
+    ],
     "description": "Week 2 Wrap-Up: Top 5 Class 10 Science Diagrams (Heart, Nephron, Convex Lens, Human Eye, Solenoid) + 5-day revision checklist!"
   }
 ]
