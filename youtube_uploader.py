@@ -119,10 +119,13 @@ def upload_video(
     ]
     location_desc, lat, lon = locations[sum(ord(ch) for ch in title) % len(locations)]
 
+    safe_title = title.replace("->", "→").replace("<", "‹").replace(">", "›")[:100]
+    safe_description = description.replace("->", "→").replace("<-", "←").replace("<", "‹").replace(">", "›")[:4900]
+
     body = {
         "snippet": {
-            "title": title[:100],
-            "description": description,
+            "title": safe_title,
+            "description": safe_description,
             "tags": tags,
             "categoryId": category_id,
             "defaultLanguage": "hi",
