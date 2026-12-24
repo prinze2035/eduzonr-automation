@@ -1379,6 +1379,42 @@ def _add_minimal_3d_overlay(img_path: Path, width: int, height: int, spec: dict,
     return out_png
 
 
+def _try_fal_ai_video(prompt: str, duration: float, width: int, height: int, out_mp4: Path, ffmpeg_bin: str) -> Path | None:
+    """Optional True Moving 3D AI Video hook (auto-activates when FAL_KEY is set in .env / GitHub Secrets)."""
+    fal_key = os.getenv("FAL_KEY", "").strip()
+    if not fal_key or not prompt.strip():
+        return None
+    aspect = "9:16" if height > width else "16:9"
+    try:
+        resp = requests.post(
+            "https://fal.run/fal-ai/kling-video/v1.6/standard/text-to-video",
+            headers={"Authorization": f"Key {fal_key}", "Content-Type": "application/json"},
+            json={"prompt": prompt[:400], "duration": "5", "aspect_ratio": aspect},
+            timeout=180,
+        )
+        if resp.status_code != 200:
+            return None
+        vid_url = (resp.json().get("video") or {}).get("url")
+        if not vid_url:
+            return None
+        raw_mp4 = out_mp4.with_suffix(".fal.mp4")
+        vbytes = requests.get(vid_url, timeout=90)
+        if vbytes.status_code != 200 or len(vbytes.content) < 50_000:
+            return None
+        raw_mp4.write_bytes(vbytes.content)
+        cmd = [
+            ffmpeg_bin, "-y", "-stream_loop", "-1", "-i", str(raw_mp4),
+            "-t", f"{duration:.2f}", "-an",
+            "-vf", f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1",
+            "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return out_mp4 if out_mp4.exists() else None
+    except Exception:
+        return None
+
+
 def render_3d_scene(
     spec: dict,
     duration: float,
@@ -1389,9 +1425,12 @@ def render_3d_scene(
     category: str = "",
     series_label: str = "",
 ) -> Path | None:
-    """Render a photorealistic 3D scene with smooth continuous camera motion & minimal callouts."""
-    raw_png = out_mp4.with_suffix(".raw.png")
+    """Render a photorealistic 3D scene (auto-uses True AI Video if FAL_KEY set, else free Hybrid 3D render)."""
     prompt = spec.get("prompt", "")
+    ai_vid = _try_fal_ai_video(prompt, duration, width, height, out_mp4, ffmpeg_bin)
+    if ai_vid is not None:
+        return ai_vid
+    raw_png = out_mp4.with_suffix(".raw.png")
     seed = spec.get("seed")
     if not _fetch_ai_image(prompt, width, height, raw_png, seed=seed):
         return None
