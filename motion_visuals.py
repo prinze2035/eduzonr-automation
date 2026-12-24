@@ -1216,8 +1216,6 @@ def render_motion_clip(
         "-an",
         "-r",
         "30",
-        "-vf",
-        f"fade=t=in:st=0:d=0.18,fade=t=out:st={max(0.0, seg_dur - 0.14):.2f}:d=0.14",
         "-c:v",
         "libx264",
         "-preset",

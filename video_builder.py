@@ -41,10 +41,10 @@ def _find_binary(name: str) -> str:
 FFMPEG_BIN = _find_binary("ffmpeg")
 FFPROBE_BIN = _find_binary("ffprobe")
 
-# Crisp, engaging English narrator pool for EduZonr (English only, no subtitles)
+# Crisp, engaging English narrator pool for EduZonr (English only, no subtitles, energetic pace)
 ENGLISH_VOICE_POOL = [
-    ("en-US-AvaNeural", "+4%", "+1Hz"),
-    ("en-US-AndrewNeural", "+3%", "+0Hz"),
+    ("en-US-AvaNeural", "+8%", "+1Hz"),
+    ("en-US-AndrewNeural", "+7%", "+0Hz"),
 ]
 HINDI_VOICE_POOL = ENGLISH_VOICE_POOL  # backwards-compat alias
 
@@ -145,14 +145,37 @@ async def _synthesize_hindi_lines(
     pitch: str,
     work_dir: Path,
 ) -> list[tuple[Path, float]]:
-    """Synthesize each Hindi sentence separately to measure exact durations for English subtitle sync."""
+    """Synthesize each sentence, trim leading/trailing dead-air silence, and return exact trimmed durations."""
     results: list[tuple[Path, float]] = []
     for idx, line in enumerate(lines_hi):
-        part_mp3 = work_dir / f"tts_{idx}.mp3"
+        raw_mp3 = work_dir / f"tts_raw_{idx}.mp3"
+        trimmed_mp3 = work_dir / f"tts_{idx}.mp3"
         communicate = edge_tts.Communicate(text=line.strip(), voice=voice, rate=rate, pitch=pitch)
-        await communicate.save(str(part_mp3))
-        dur = _probe_duration(part_mp3)
-        results.append((part_mp3, dur))
+        await communicate.save(str(raw_mp3))
+        # Strip awkward TTS leading/trailing pauses so narration flows seamlessly!
+        cmd_trim = [
+            FFMPEG_BIN,
+            "-y",
+            "-i",
+            str(raw_mp3),
+            "-af",
+            "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.03,"
+            "areverse,"
+            "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,"
+            "areverse",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "192k",
+            str(trimmed_mp3),
+        ]
+        subprocess.run(cmd_trim, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        part_use = trimmed_mp3 if (trimmed_mp3.exists() and _probe_duration(trimmed_mp3) > 0.25) else raw_mp3
+        results.append((part_use, _probe_duration(part_use)))
     return results
 
 
@@ -511,10 +534,14 @@ def _build_visual_track(
     )
 
     norm_clips: list[Path] = []
+    xfade_dur = 0.28
     if clip_durations:
         total_segs = len(clip_durations)
+        seg_durs_actual: list[float] = []
         for idx, seg_dur in enumerate(clip_durations):
-            seg_d = max(1.5, float(seg_dur))
+            # Add xfade overlap to every clip except the last so total length matches narration exactly
+            pad = xfade_dur if idx < total_segs - 1 else 0.0
+            seg_d = max(1.5, float(seg_dur) + pad)
             norm = work_dir / f"seg_{idx}.mp4"
             spec = visual_specs[idx] if (visual_specs and idx < len(visual_specs)) else None
             if not (isinstance(spec, dict) and spec.get("type")):
@@ -534,8 +561,8 @@ def _build_visual_track(
                 )
                 if rendered is not None:
                     norm_clips.append(rendered)
+                    seg_durs_actual.append(_probe_duration(rendered))
                     continue
-                # If ai_image failed, fall back immediately to a procedural animated VFX slide
                 line_txt = spoken_lines[idx] if (spoken_lines and idx < len(spoken_lines)) else ""
                 fallback_spec = auto_build_visual_spec(line_txt, idx, total_segs, topic or {"category": category})
                 rendered = render_motion_clip(
@@ -550,6 +577,7 @@ def _build_visual_track(
                 )
                 if rendered is not None:
                     norm_clips.append(rendered)
+                    seg_durs_actual.append(_probe_duration(rendered))
                     continue
 
             if not clips:
@@ -557,10 +585,11 @@ def _build_visual_track(
                 rendered = render_motion_clip(fallback_spec, seg_d, width, height, norm, FFMPEG_BIN, category=category, series_label=series_label)
                 if rendered is not None:
                     norm_clips.append(rendered)
+                    seg_durs_actual.append(_probe_duration(rendered))
                     continue
 
             clip = clips[idx % len(clips)]
-            seg_filter = f"{base_filter},unsharp=3:3:0.4:3:3:0.0,fade=t=in:st=0:d=0.20"
+            seg_filter = f"{base_filter},unsharp=3:3:0.4:3:3:0.0"
             cmd = [
                 FFMPEG_BIN,
                 "-y",
@@ -585,12 +614,57 @@ def _build_visual_track(
             ]
             subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             norm_clips.append(norm)
+            seg_durs_actual.append(_probe_duration(norm))
     else:
+        seg_durs_actual = []
         fallback_spec = auto_build_visual_spec((topic or {}).get("title", "EduZonr"), 0, 1, topic or {"category": category})
         norm = work_dir / "seg_0.mp4"
         rendered = render_motion_clip(fallback_spec, max(2.0, duration), width, height, norm, FFMPEG_BIN, category=category, series_label=series_label)
         if rendered is not None:
             norm_clips.append(rendered)
+            seg_durs_actual.append(_probe_duration(rendered))
+
+    # Join clips with seamless FFmpeg xfade transitions (ZERO black flashes or hard cuts!)
+    if len(norm_clips) >= 2 and len(norm_clips) == len(seg_durs_actual):
+        transitions = ("smoothleft", "wipeleft", "circleopen", "slideleft", "smoothup")
+        inputs: list[str] = []
+        for nc in norm_clips:
+            inputs.extend(["-i", str(nc)])
+        filter_parts: list[str] = []
+        prev_label = "0:v"
+        offset = max(0.2, seg_durs_actual[0] - xfade_dur)
+        for i in range(1, len(norm_clips)):
+            out_label = f"v{i}"
+            tr = transitions[(i - 1) % len(transitions)]
+            filter_parts.append(
+                f"[{prev_label}][{i}:v]xfade=transition={tr}:duration={xfade_dur:.2f}:offset={offset:.3f}[{out_label}]"
+            )
+            prev_label = out_label
+            offset += max(0.2, seg_durs_actual[i] - xfade_dur)
+        cmd = [
+            FFMPEG_BIN,
+            "-y",
+            *inputs,
+            "-filter_complex",
+            ";".join(filter_parts),
+            "-map",
+            f"[{prev_label}]",
+            "-t",
+            f"{duration:.2f}",
+            "-r",
+            "30",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "19",
+            "-pix_fmt",
+            "yuv420p",
+            str(visual_out),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return
 
     concat_file = work_dir / "concat.txt"
     concat_file.write_text(

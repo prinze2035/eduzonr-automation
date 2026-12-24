@@ -91,7 +91,7 @@ def upload_video(
     title: str,
     description: str,
     tags: list[str],
-    category_id: str = "22",
+    category_id: str = "27",
     publish_at_iso: str | None = None,
 ) -> str:
     """Upload a video to YouTube and return the uploaded video ID.
@@ -128,7 +128,8 @@ def upload_video(
             "description": safe_description,
             "tags": tags,
             "categoryId": category_id,
-            "defaultLanguage": "hi",
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": status_body,
         "recordingDetails": {

@@ -38,9 +38,9 @@ CATEGORY_KEYWORDS = {
         "knowledgehindi", "truthrevealed",
     ],
     "science": [
-        "science", "sciencefacts", "sciencehindi", "hiddenscience",
+        "science", "sciencefacts", "scienceexplained", "hiddenscience",
         "howitworks", "physics", "naturefacts", "curiosity",
-        "educationhindi", "learnhindi", "dailyfacts",
+        "education", "learnscience", "dailyfacts",
     ],
     "hidden science": [
         "hiddenscience", "sciencefacts", "howtheworldworks", "geopolitics",
@@ -91,16 +91,15 @@ CATEGORY_KEYWORDS = {
 }
 
 BASE_HASHTAGS = [
-    "yaadein", "yadeein", "hindi", "india", "facts",
-    "knowledge", "didyouknow", "hindifacts", "documentary",
-    "interestingfacts", "educational", "indianyoutube",
+    "eduzonr", "education", "science", "learnscience", "physics",
+    "biology", "chemistry", "class9science", "class10science",
+    "students", "examprep", "conceptclarity",
 ]
 
 BASE_TAGS = [
-    "yaadein", "yadeein", "hindi documentary", "english subtitles",
-    "india", "indian facts", "hindi facts", "did you know",
-    "educational hindi", "knowledge hindi", "how things work",
-    "interesting facts hindi", "amazing facts",
+    "eduzonr", "eduzonr science", "class 9 science", "class 10 science",
+    "science explained", "education", "animated science", "physics",
+    "biology", "chemistry", "study tips", "exam prep", "science shorts",
 ]
 
 
@@ -168,7 +167,7 @@ def build_seo_metadata(topic: dict, mode: str = "short") -> tuple[str, list[str]
         add_h("viral")
         add_h("aivideo")
         add_h("documentary")
-    add_h("yaadein")
+    add_h("eduzonr")
     # Priority 1: hand-crafted / episode-specific tags
     for t in topic.get("tags", []):
         add_h(t)
@@ -211,14 +210,13 @@ def build_seo_metadata(topic: dict, mode: str = "short") -> tuple[str, list[str]
     if mode == "short":
         add_t("shorts")
         add_t("youtube shorts")
-        add_t("hindi shorts")
+        add_t("science shorts")
     else:
-        add_t("hindi documentary")
-        add_t("long video hindi")
+        add_t("science revision")
+        add_t("full chapter explained")
     for b in BASE_TAGS:
         add_t(b)
-    # Location keywords for regional search reach (Delhi, New Delhi, Old Delhi)
-    for loc in ("delhi", "new delhi", "old delhi", "india", "hindi global"):
+    for loc in ("english", "global", "students", "education"):
         add_t(loc)
 
     return hashtag_line, tags
