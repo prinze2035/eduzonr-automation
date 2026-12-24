@@ -564,7 +564,7 @@ def _build_visual_track(
                     seg_durs_actual.append(_probe_duration(rendered))
                     continue
                 line_txt = spoken_lines[idx] if (spoken_lines and idx < len(spoken_lines)) else ""
-                fallback_spec = auto_build_visual_spec(line_txt, idx, total_segs, topic or {"category": category})
+                fallback_spec = {"type": "hero" if idx == 0 else "flow", "badge": category.upper() or "EDUZONR", "title": " ".join(line_txt.split()[:5]) or "Key Concept", "subtitle": line_txt[:80], "steps": [" ".join(line_txt.split()[k:k+3]) for k in range(0, min(len(line_txt.split()), 12), 3)][:4] or ["Observe", "Analyze", "Connect", "Master"]}
                 rendered = render_motion_clip(
                     spec=fallback_spec,
                     duration=seg_d,

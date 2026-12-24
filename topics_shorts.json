@@ -34,42 +34,33 @@
     ],
     "visuals": [
       {
-        "type": "hero",
-        "badge": "CLASS 9 SCIENCE",
-        "title": "Natural Fridge: How Clay Pots Cool Water",
-        "subtitle": "Zero electricity. Pure physics.",
-        "icon": "evaporation"
+        "type": "render3d",
+        "badge": "CLASS 9 PHYSICS",
+        "label": "NATURAL FRIDGE",
+        "camera": "push_in",
+        "seed": 101,
+        "prompt": "photorealistic 3D terracotta Indian clay matka water pot glistening with icy condensation droplets in warm golden morning sunlight, glowing cool cyan mist swirling gently around it, shallow depth of field, octane render, unreal engine 5"
       },
       {
-        "type": "diagram",
-        "kind": "evaporation",
-        "title": "TINY CLAY PORES IN ACTION",
-        "labels": [
-          "Pores",
-          "Seepage",
-          "Vapor"
-        ],
-        "caption": "Microscopic pores let thin water reach outside."
+        "type": "render3d",
+        "label": "TINY CLAY PORES",
+        "camera": "pan_right",
+        "seed": 102,
+        "prompt": "photorealistic extreme 3D microscopic cross-section of porous terracotta clay wall with glowing crystal blue water droplets seeping through tiny channels, dramatic cyan and warm amber rim lighting, scientific macro photography, octane render"
       },
       {
-        "type": "flow",
-        "title": "EVAPORATION COOLING LOOP",
-        "steps": [
-          "Tiny Clay Pores",
-          "Water Seeps Out",
-          "Evaporation Pulls Heat",
-          "Water Stays Ice-Cool"
-        ],
-        "caption": "Surface molecules steal heat energy to escape."
+        "type": "render3d",
+        "label": "EVAPORATION = COOLING",
+        "camera": "pull_out",
+        "seed": 103,
+        "prompt": "photorealistic 3D scientific visualization of glowing blue water molecules escaping into vapor carrying bright orange heat energy sparks away from a cool water surface, volumetric lighting, unreal engine 5, octane render"
       },
       {
-        "type": "stat",
-        "badge": "EXAM KEYWORD",
-        "value": 100,
-        "suffix": "%",
-        "label": "Latent Heat of Vaporization",
-        "sub": "Hidden heat absorbed during state change",
-        "fill": 0.92
+        "type": "render3d",
+        "label": "LATENT HEAT",
+        "camera": "push_in",
+        "seed": 104,
+        "prompt": "photorealistic 3D physics molecular energy diagram in glowing deep blue space, crystalline H2O molecules absorbing radiant golden thermal waves, crisp dramatic rim light, ultra detailed scientific CGI"
       },
       {
         "type": "rule",
@@ -82,15 +73,11 @@
         ]
       },
       {
-        "type": "takeaway",
-        "badge": "EXAM RECAP",
-        "title": "Evaporation Causes Cooling!",
-        "points": [
-          "Clay matka cools naturally",
-          "Desert coolers use same law",
-          "More wind + area = faster"
-        ],
-        "cta": "Subscribe to EduZonr for daily animated science!"
+        "type": "render3d",
+        "label": "E-C-S COOLING RULE",
+        "camera": "pan_left",
+        "seed": 106,
+        "prompt": "photorealistic 3D split cinematic visual of a traditional clay water pot glowing with icy blue aura next to a crystal glass of chilled water with rising cool mist, dark studio rim lighting, octane render"
       }
     ],
     "line_queries": [
@@ -151,22 +138,26 @@
     ],
     "visuals": [
       {
-        "type": "hero",
+        "type": "render3d",
         "badge": "CLASS 9 BIOLOGY",
-        "title": "How Cuts Heal Automatically",
-        "subtitle": "Your skin runs a copy machine 24/7!",
-        "icon": "cell"
+        "label": "SELF-HEALING SKIN",
+        "camera": "push_in",
+        "seed": 201,
+        "prompt": "photorealistic 3D microscopic visualization of human skin cells glowing in vibrant cyan and warm coral regenerating to seal a microscopic gap, dramatic volumetric depth of field, unreal engine 5, octane render"
       },
       {
-        "type": "diagram",
-        "kind": "cell",
-        "title": "MITOSIS: 1 CELL → 2 IDENTICAL",
-        "labels": [
-          "Parent",
-          "DNA Copy",
-          "2 Diploid"
-        ],
-        "caption": "Growth & wound repair happen via Mitosis."
+        "type": "render3d",
+        "label": "MITOSIS DIVISION",
+        "camera": "pan_right",
+        "seed": 202,
+        "prompt": "photorealistic 3D glowing translucent blue cell dividing symmetrically into two identical daughter cells with radiant electric blue and crimson chromosomes separating cleanly, XoTQtnYWOlQ style, octane render"
+      },
+      {
+        "type": "render3d",
+        "label": "MEIOSIS CROSSING OVER",
+        "camera": "push_in",
+        "seed": 203,
+        "prompt": "photorealistic 3D glowing blue and red DNA chromosomes crossing over inside a deep blue microscopic cell with bright glowing energy spark at the chiasma point, dramatic scientific CGI, octane render"
       },
       {
         "type": "compare",
@@ -189,25 +180,7 @@
             "2 division cycles"
           ]
         },
-        "caption": "Know this difference for guaranteed board marks!"
-      },
-      {
-        "type": "bars",
-        "title": "DAUGHTER CELLS FORMED",
-        "items": [
-          {
-            "label": "Mitosis",
-            "value": 2,
-            "display": "2 Cells"
-          },
-          {
-            "label": "Meiosis",
-            "value": 4,
-            "display": "4 Cells"
-          }
-        ],
-        "highlight": 1,
-        "caption": "Mitosis keeps 2n | Meiosis halves to n"
+        "caption": "Mitosis = 2n | Meiosis = n"
       },
       {
         "type": "rule",
@@ -220,15 +193,11 @@
         ]
       },
       {
-        "type": "takeaway",
-        "badge": "BOARD READY",
-        "title": "Never Mix Them Up Again!",
-        "points": [
-          "Skin repair = Mitosis",
-          "Gamete formation = Meiosis",
-          "2 identical vs 4 haploid"
-        ],
-        "cta": "Subscribe to EduZonr for more biology visuals!"
+        "type": "render3d",
+        "label": "4 HAPLOID CELLS",
+        "camera": "pull_out",
+        "seed": 206,
+        "prompt": "photorealistic 3D scientific render of four glowing translucent blue biological cells floating in deep cosmic navy liquid with glowing DNA cores and golden bokeh particles, unreal engine 5, octane render"
       }
     ],
     "line_queries": [
@@ -289,22 +258,26 @@
     ],
     "visuals": [
       {
-        "type": "hero",
+        "type": "render3d",
         "badge": "CLASS 9 PHYSICS",
-        "title": "Walk 10 km → ZERO Displacement?",
-        "subtitle": "The trick every textbook loves to test.",
-        "icon": "vector"
+        "label": "10 KM = 0 DISPLACEMENT",
+        "camera": "push_in",
+        "seed": 301,
+        "prompt": "photorealistic 3D aerial city park loop trail glowing at twilight with a radiant coral curved path tracing around the park and a single bright golden straight laser arrow connecting start back to home, cinematic unreal engine 5 render"
       },
       {
-        "type": "diagram",
-        "kind": "vector",
-        "title": "PATH LENGTH VS SHORTEST LINE",
-        "labels": [
-          "Start",
-          "Distance",
-          "Displacement"
-        ],
-        "caption": "Curved path = Distance. Straight arrow = Displacement."
+        "type": "render3d",
+        "label": "TOTAL PATH LENGTH",
+        "camera": "pan_right",
+        "seed": 302,
+        "prompt": "photorealistic 3D glowing futuristic running track loop in dark blue studio space with sparkling cyan trail particles measuring total distance, clean dramatic lighting, octane render"
+      },
+      {
+        "type": "render3d",
+        "label": "SHORTEST STRAIGHT LINE",
+        "camera": "push_in",
+        "seed": 303,
+        "prompt": "photorealistic 3D physics vector arrow in blazing neon gold shooting cleanly between two glowing crystal spheres across a dark blue coordinate grid, dramatic volumetric light, octane render"
       },
       {
         "type": "bars",
@@ -322,30 +295,7 @@
           }
         ],
         "highlight": 1,
-        "caption": "Back at start point = ZERO displacement!"
-      },
-      {
-        "type": "compare",
-        "title": "SCALAR VS VECTOR",
-        "left": {
-          "label": "DISTANCE",
-          "tag": "SCALAR",
-          "points": [
-            "Magnitude only",
-            "Always positive",
-            "Total path length"
-          ]
-        },
-        "right": {
-          "label": "DISPLACEMENT",
-          "tag": "VECTOR",
-          "points": [
-            "Magnitude + direction",
-            "Can be +, -, or 0",
-            "Shortest straight line"
-          ]
-        },
-        "caption": "Round trip: Distance grows, Displacement = 0!"
+        "caption": "Same start & end point = ZERO!"
       },
       {
         "type": "rule",
@@ -358,15 +308,11 @@
         ]
       },
       {
-        "type": "takeaway",
-        "badge": "PHYSICS HACK",
-        "title": "Master Motion Questions!",
-        "points": [
-          "Check start vs end point",
-          "Curved length = Distance",
-          "Straight vector = Displacement"
-        ],
-        "cta": "Subscribe to EduZonr for daily physics shorts!"
+        "type": "render3d",
+        "label": "SCALAR VS VECTOR",
+        "camera": "pull_out",
+        "seed": 306,
+        "prompt": "photorealistic 3D geometric compass sphere suspended in deep navy space with glowing cyan radial distance rings and one bright golden directional vector arrow, octane render, unreal engine 5"
       }
     ],
     "line_queries": [

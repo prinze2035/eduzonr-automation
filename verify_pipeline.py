@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 VALID_MODES = {"analogy_explainer", "scale_mystery", "exam_sprint"}
 VALID_VISUAL_TYPES = {
-    "hero", "title", "stat", "bars", "compare", "flow",
+    "render3d", "hero", "title", "stat", "bars", "compare", "flow",
     "rule", "timeline", "orbit", "scale", "diagram", "takeaway", "ai_image",
 }
 

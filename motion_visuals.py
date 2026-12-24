@@ -1173,6 +1173,18 @@ def render_motion_clip(
     seg_dur = max(1.5, float(duration))
     vtype = (spec.get("type") or "").strip().lower()
 
+    if vtype == "render3d":
+        return render_3d_scene(
+            spec=spec,
+            duration=seg_dur,
+            width=width,
+            height=height,
+            out_mp4=out_mp4,
+            ffmpeg_bin=ffmpeg_bin,
+            category=category,
+            series_label=spec.get("series_label") or series_label,
+        )
+
     if vtype == "ai_image":
         return render_ai_ken_burns(spec.get("prompt", ""), seg_dur, width, height, out_mp4, ffmpeg_bin)
 
@@ -1253,62 +1265,179 @@ def render_motion_clip(
 
 
 def auto_build_visual_spec(text: str, idx: int, total: int, topic: dict) -> dict:
-    """Guarantee ZERO boring/blank/stock scenes by auto-generating a rich animated slide from script text."""
-    title = topic.get("title", "Concept Breakdown").split("|")[0].strip()
+    """Auto-generate a photorealistic 3D cinematic scene prompt matched to the spoken sentence."""
+    title = topic.get("title", "Scientific Visualization").split("|")[0].strip()
     cat = (topic.get("format_mode") or topic.get("category") or "science").lower()
     terms = topic.get("exam_terms") or []
     clean = (text or "").strip()
-    short_title = " ".join(clean.split()[:6]).strip(".,!?:;-")
-    if idx == 0:
-        icon = "atom"
-        if any(w in title.lower() for w in ("pot", "matka", "evap", "heat", "water")):
-            icon = "evaporation"
-        elif any(w in title.lower() for w in ("cell", "mitos", "meios", "cut", "dna", "blood")):
-            icon = "cell"
-        elif any(w in title.lower() for w in ("motion", "distance", "displace", "speed", "vector")):
-            icon = "vector"
-        elif any(w in title.lower() for w in ("wave", "sound", "light", "echo")):
-            icon = "wave"
-        elif any(w in title.lower() for w in ("plane", "pilot", "flight", "wing")):
-            icon = "airplane"
-        return {
-            "type": "hero",
-            "badge": (topic.get("class_level") or topic.get("category") or "KEY CONCEPT").upper(),
-            "title": title[:60],
-            "subtitle": clean[:90],
-            "icon": icon,
-        }
-    if idx == total - 1:
-        return {
-            "type": "takeaway",
-            "badge": "REMEMBER THIS",
-            "title": title[:46],
-            "points": terms[:3] if terms else [clean[:46]],
-            "cta": "Subscribe for daily animated explanations!",
-        }
-    # Alternate between rich animated slide types for middle scenes
-    words = [w.strip(".,!?;:\"'()") for w in clean.split() if len(w.strip(".,!?;:\"'()")) > 2]
-    chunks = [" ".join(words[i : i + 3]) for i in range(0, min(len(words), 12), 3)]
-    if idx % 3 == 1 and len(chunks) >= 3:
-        return {"type": "flow", "title": short_title or "KEY STEPS", "steps": chunks[:4], "caption": clean[:84]}
-    if idx % 3 == 2:
-        return {"type": "orbit", "title": short_title or "BIG IDEA", "center": (terms[0][:10] if terms else "CORE"), "nodes": (terms[1:5] if len(terms) > 2 else chunks[:4] or ["WHY", "HOW", "FACT", "KEY"]), "caption": clean[:84]}
-    return {"type": "diagram", "kind": "atom" if "science" in cat else "chart", "title": short_title or "VISUAL BREAKDOWN", "labels": terms[:3], "caption": clean[:84]}
+
+    if "scale" in cat or "space" in cat or "cosmic" in cat or "gravity" in title.lower():
+        style_suffix = "photorealistic 3D deep space render, glowing planets and stars receding in perspective, dramatic volumetric rim lighting, unreal engine 5, octane render, ultra crisp"
+    elif "bio" in cat or "cell" in title.lower() or "heart" in title.lower() or "mendel" in title.lower() or "dna" in title.lower():
+        style_suffix = "photorealistic 3D microscopic biology visualization, glowing translucent blue and crimson rim lighting, floating bioluminescent bokeh particles, octane render, scientific macro photography"
+    elif "hist" in cat or "india" in cat or "rome" in title.lower() or "ancient" in title.lower():
+        style_suffix = "cinematic photorealistic 3D historical reconstruction, golden hour volumetric rays, ultra detailed textures, dramatic depth of field, movie still"
+    elif "aviat" in cat or "plane" in title.lower() or "flight" in title.lower() or "wing" in title.lower():
+        style_suffix = "photorealistic 3D aerospace engineering cutaway render, sleek glowing blue airflow streamlines, high altitude clouds, dramatic lighting, octane render"
+    else:
+        style_suffix = "photorealistic 3D scientific educational render, vibrant glowing cyan amber and violet rim lighting, clean high-contrast composition, unreal engine 5, octane render"
+
+    badge = (topic.get("class_level") or topic.get("category") or "KEY CONCEPT").upper()
+    label = terms[idx % len(terms)] if terms else (" ".join(clean.split()[:4]).strip(".,!?:;-"))
+    camera_moves = ("push_in", "pan_right", "pull_out", "pan_left")
+    return {
+        "type": "render3d",
+        "prompt": f"{clean[:130]}, about {title}, {style_suffix}, no text, no words, no watermark",
+        "badge": badge if idx == 0 else "",
+        "label": label[:34] if idx < total - 1 else "",
+        "camera": camera_moves[idx % len(camera_moves)],
+        "seed": abs(hash(f"{topic.get('id', 'x')}_{idx}_{clean[:20]}")) % 99999,
+    }
 
 
-def _fetch_ai_image(prompt: str, width: int, height: int, out_png: Path) -> bool:
+def _fetch_ai_image(prompt: str, width: int, height: int, out_png: Path, seed: int | None = None) -> bool:
     if not prompt.strip():
         return False
-    encoded = urllib.parse.quote(f"{prompt}, vibrant colorful vector illustration, clean educational graphics, no text, no watermark")
-    url = f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&nologo=true&seed={abs(hash(prompt)) % 99999}"
-    try:
-        resp = requests.get(url, timeout=45)
-        if resp.status_code == 200 and len(resp.content) > 15_000:
-            out_png.write_bytes(resp.content)
-            return True
-    except Exception:
-        return False
+    # Generate at balanced resolution for fast reliable Pollinations response, then upscale cleanly in FFmpeg
+    gen_w, gen_h = (768, 1344) if height > width else (1280, 720)
+    encoded = urllib.parse.quote(f"{prompt}, ultra sharp, no text, no letters, no watermark")
+    sd = seed if seed is not None else (abs(hash(prompt)) % 99999)
+    url = f"https://image.pollinations.ai/prompt/{encoded}?width={gen_w}&height={gen_h}&nologo=true&seed={sd}"
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; EduZonrBot/1.0)"}
+    for attempt in range(2):
+        try:
+            resp = requests.get(url, headers=headers, timeout=45)
+            if resp.status_code == 200 and len(resp.content) > 15_000:
+                out_png.write_bytes(resp.content)
+                return True
+        except Exception:
+            if attempt == 0:
+                continue
     return False
+
+
+def _add_minimal_3d_overlay(img_path: Path, width: int, height: int, spec: dict, series_label: str = "") -> Path:
+    """Composite crisp, ultra-minimal 3D-diagram callout pill (no walls of text / no subtitles)."""
+    raw = Image.open(img_path).convert("RGBA")
+    # Crop bottom 7% so any generator corner badge is completely removed cleanly
+    rw, rh = raw.size
+    cropped = raw.crop((0, 0, rw, int(rh * 0.93)))
+    img = cropped.resize((width, height), Image.Resampling.LANCZOS)
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    is_short = height > width
+
+    # Subtle top & bottom dark vignette scrim so floating labels pop cleanly
+    scrim_h = int(height * 0.14)
+    for y in range(scrim_h):
+        a = int(120 * (1.0 - y / max(1, scrim_h)))
+        d.line([(0, y), (width, y)], fill=(6, 10, 22, a))
+    for y in range(height - scrim_h, height):
+        a = int(110 * ((y - (height - scrim_h)) / max(1, scrim_h)))
+        d.line([(0, y), (width, y)], fill=(6, 10, 22, a))
+
+    # Optional crisp top brand/series chip
+    if series_label:
+        f_hdr = _load_font(26 if is_short else 22, True)
+        txt = series_label.upper()[:34]
+        bb = d.textbbox((0, 0), txt, font=f_hdr)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        ph, pw = (48 if is_short else 42), tw + 54
+        px0 = width // 2 - pw // 2
+        py0 = 64 if is_short else 32
+        d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=ph // 2, fill=(10, 18, 38, 175), outline=(56, 232, 255, 200), width=2)
+        d.ellipse([px0 + 18, py0 + ph // 2 - 5, px0 + 28, py0 + ph // 2 + 5], fill=(255, 210, 63, 255))
+        d.text((px0 + 36, py0 + (ph - th) // 2 - 2), txt, font=f_hdr, fill=(255, 255, 255, 248))
+
+    # Optional minimal 3D callout label pill (like reference diagram labels)
+    lbl = (spec.get("label") or "").strip()
+    if lbl:
+        f_lbl = _load_font(38 if is_short else 30, True)
+        bb = d.textbbox((0, 0), lbl.upper(), font=f_lbl)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        ph, pw = (66 if is_short else 54), tw + 64
+        px0 = width // 2 - pw // 2
+        py0 = int(height * (0.80 if is_short else 0.84))
+        d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=ph // 2, fill=(8, 16, 36, 195), outline=(255, 210, 63, 235), width=3)
+        d.text((px0 + 32, py0 + (ph - th) // 2 - 3), lbl.upper(), font=f_lbl, fill=(255, 230, 128, 255))
+
+    # Optional bold hero title on opening scene
+    hero_badge = (spec.get("badge") or "").strip()
+    if hero_badge:
+        f_b = _load_font(30 if is_short else 24, True)
+        bb = d.textbbox((0, 0), hero_badge.upper(), font=f_b)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        ph, pw = (50 if is_short else 42), tw + 48
+        px0 = width // 2 - pw // 2
+        py0 = 128 if is_short else 86
+        d.rounded_rectangle([px0, py0, px0 + pw, py0 + ph], radius=ph // 2, fill=(0, 224, 184, 235))
+        d.text((px0 + 24, py0 + (ph - th) // 2 - 2), hero_badge.upper(), font=f_b, fill=(10, 22, 42, 255))
+
+    out_png = img_path.with_name(img_path.stem + "_styled.png")
+    img.alpha_composite(overlay)
+    img.convert("RGB").save(out_png, quality=95)
+    return out_png
+
+
+def render_3d_scene(
+    spec: dict,
+    duration: float,
+    width: int,
+    height: int,
+    out_mp4: Path,
+    ffmpeg_bin: str,
+    category: str = "",
+    series_label: str = "",
+) -> Path | None:
+    """Render a photorealistic 3D scene with smooth continuous camera motion & minimal callouts."""
+    raw_png = out_mp4.with_suffix(".raw.png")
+    prompt = spec.get("prompt", "")
+    seed = spec.get("seed")
+    if not _fetch_ai_image(prompt, width, height, raw_png, seed=seed):
+        return None
+
+    styled_png = _add_minimal_3d_overlay(raw_png, width, height, spec, series_label=series_label)
+    frames = max(30, int(round(duration * 30)))
+    cam = (spec.get("camera") or "push_in").strip().lower()
+    if cam == "pull_out":
+        zp = f"zoompan=z='max(1.16-0.0009*on,1.0)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30"
+    elif cam == "pan_right":
+        zp = f"zoompan=z='1.12':x='(iw-iw/zoom)*on/{max(1, frames)}':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30"
+    elif cam == "pan_left":
+        zp = f"zoompan=z='1.12':x='(iw-iw/zoom)*(1-on/{max(1, frames)})':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30"
+    else:
+        zp = f"zoompan=z='min(1.0+0.0009*on,1.16)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps=30"
+
+    vf = (
+        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+        f"crop={width * 2}:{height * 2},"
+        f"{zp},eq=contrast=1.06:saturation=1.10:brightness=0.01,setsar=1"
+    )
+    cmd = [
+        ffmpeg_bin,
+        "-y",
+        "-i",
+        str(styled_png),
+        "-t",
+        f"{duration:.2f}",
+        "-vf",
+        vf,
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "19",
+        "-pix_fmt",
+        "yuv420p",
+        str(out_mp4),
+    ]
+    try:
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return out_mp4 if out_mp4.exists() else None
+    except Exception:
+        return None
 
 
 def render_ai_ken_burns(

@@ -2,75 +2,927 @@
   {
     "id": "edu_c9_long_wk1",
     "series": "EduZonr Class 9 Weekly Revision",
-    "episode": "Week 1 — Science Memory Tricks",
-    "next_episode": "Week 2: Class 10 Science Complete Revision",
+    "episode": "Week 1 — Complete 3D Science Masterclass",
+    "next_episode": "Week 2: Class 10 Science Complete 3D Masterclass",
     "category": "Science",
     "emotion": "Confidence",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "sources": ["Official Class 9 Science Curriculum Concepts"],
-    "title": "Class 9 Science Complete Week 1 Revision & Memory Tricks | EduZonr",
+    "sources": [
+      "Official Class 9 Science Curriculum Concepts"
+    ],
+    "title": "Class 9 Science Complete Revision in 6 Minutes (3D Visuals) | EduZonr",
     "lines_hi": [
-      "Welcome to EduZonr — aaj ke ek video mein poora Week 1 Class 9 Science revise karte hain super memory tricks ke saath!",
-      "Day 1 Evaporation: E-C-S rule yaad rakho — Evaporation causes Cooling, aur zyada Surface Area matlab fast cooling.",
-      "Day 2 Cell Division: M-2 / M-4 — Mitosis mein 2 identical diploid cells (growth & repair), Meiosis mein 4 haploid gametes.",
-      "Day 3 Motion: Distance Scalar hai aur hamesha positive rehta hai, jabki Displacement Vector hai aur round trip mein ZERO ho jaata hai.",
-      "Day 4 Inertia: Newton's First Law — jitna zyada Mass, utna zyada Inertia. Bus brake lagte hi body motion mein rehna chahti hai.",
-      "Day 5 Gravitation: Mass kg mein constant rehta hai, par Weight W = mg Moon par 6 guna kam ho jaata hai.",
-      "Day 6 Mole Concept: 1 Mole = 6.022 × 10²³ particles, aur Golden Formula hai n = Given Mass ÷ Molar Mass.",
-      "Day 7 Diagrams: Plant Cell, Prokaryotic Cell aur Distance-Time Graph mein P-R-T rule follow karo — Pencil, Right labels, Title below.",
-      "Agle hafte Week 2 mein Class 10 Science ke top 7 concepts cover honge — channel subscribe karke rakho aur comment mein apna score likho!"
+      "Welcome to EduZonr — today we are going to master every single core concept from Week 1 of Class 9 Science in one crisp, visual session.",
+      "Instead of memorizing boring paragraphs, we will picture every idea in 3D, lock it in with simple memory codes, and test ourselves with quick mental checkpoints along the way.",
+      "Let us kick off with Chapter 1: Evaporation and why an ordinary clay pot keeps water ice-cold without a single drop of electricity.",
+      "If you zoom deep inside the wall of a terracotta clay pot, you discover millions of microscopic pores invisible to the naked eye.",
+      "Tiny films of water seep slowly through these pores and coat the outer surface of the pot.",
+      "When warm outside air hits that thin outer layer, the fastest-moving water molecules absorb heat energy directly from the water inside and escape as vapor.",
+      "Because that energy leaves quietly during the change from liquid to gas without raising the temperature, exams call it the Latent Heat of Vaporization.",
+      "Three factors speed up evaporation: higher temperature, greater exposed surface area, and stronger wind speed — while high humidity slows it right down.",
+      "That is why tea cools faster in a wide saucer than a tall cup, why wet clothes dry faster on a breezy afternoon, and why desert coolers fail during heavy monsoon humidity.",
+      "Lock it in forever with the E-C-S code: Evaporation pulls heat away, Cooling stays behind, and Surface area accelerates the entire process.",
+      "Now let us zoom from terracotta pores straight into living human skin — Chapter 2: Cell Division, Mitosis, and Meiosis.",
+      "Whenever you scrape your knee or slice a finger on paper, your body launches an emergency repair shift within hours.",
+      "To patch that gap without altering your DNA blueprint, surrounding skin cells copy every single chromosome and split cleanly in half.",
+      "This equal-copy division is called Mitosis — one diploid parent cell produces two genetically identical diploid daughter cells.",
+      "Because both daughter cells keep the full double set of chromosomes, Mitosis powers body growth, organ development, and wound repair.",
+      "Meiosis is completely different: it operates only inside reproductive organs to create specialized sex cells known as gametes.",
+      "During Meiosis, a parent cell goes through two back-to-back divisions, shuffling genes through crossing over and producing four unique haploid cells.",
+      "Because each gamete carries only half the chromosome count, when two gametes combine during fertilization, the full chromosome number is magically restored.",
+      "Never confuse the two again with M-2 and M-4: Mitosis heals My Toes with 2 identical diploid cells, while Meiosis Makes Me unique gametes with 4 haploid cells.",
+      "Now let us jump outside into the street for Chapter 3: Motion — specifically, why you can walk ten kilometers and still end up with zero displacement.",
+      "Imagine leaving your front door, jogging five kilometers to a park, and jogging five kilometers right back to the exact same doorstep.",
+      "Your fitness watch records the total length of the entire journey — ten kilometers — and in physics, that total path length is called Distance.",
+      "Distance only cares about size, never direction, so it is a Scalar quantity and it can never drop below zero.",
+      "Displacement measures only the shortest straight-line arrow from your exact starting point to your exact ending point.",
+      "Because you ended at the exact doorstep where you began, that straight-line arrow has zero length — meaning your Displacement is exactly zero.",
+      "Remember D-S versus D-V: Distance is Scalar and always positive, while Displacement is a Vector that can be positive, negative, or zero.",
+      "Next comes Chapter 4: Inertia and Newton First Law of Motion — the real reason you lurch forward the instant a bus slams its brakes.",
+      "Every object with mass naturally resists any sudden change in what it is currently doing, whether resting still or cruising down a highway.",
+      "When a bus cruises at forty kilometers per hour, both the bus and your upper body travel together at forty kilometers per hour.",
+      "The second the brakes grab the wheels, your feet stop with the floor — yet your upper body wants to keep moving forward, pitching you ahead.",
+      "And the simple rule of inertia is mass: a heavy truck carries far more inertia than a bicycle, which is why stopping a truck takes vastly more force.",
+      "Now launch off Earth for Chapter 5: Gravitation — why your mass never changes on the Moon, yet your weight collapses to one-sixth.",
+      "Mass measures the total amount of matter packed inside your body in kilograms, so it stays identical on Earth, the Moon, or deep inside empty space.",
+      "Weight is actually a gravitational pull measured in Newtons, calculated by multiplying your mass by local gravitational acceleration: W equals m times g.",
+      "Because the Moon has roughly one-sixth the surface gravity of Earth, a sixty-kilogram astronaut still has sixty kilograms of mass, yet feels six times lighter.",
+      "Finally, shrink down to the atomic scale for Chapter 6: The Mole Concept — why chemists never count individual atoms one by one.",
+      "A single teaspoon of water holds so many trillions of trillions of molecules that counting one molecule per second would take longer than the age of the universe.",
+      "So chemists bundle atoms into a giant standard package called one Mole: exactly 6.022 times 10 to the power 23 particles, known as Avogadro Number.",
+      "And the golden numerical shortcut you need for every exam is n equals Given Mass divided by Molar Mass.",
+      "Before we wrap up, take three quick mental checks: which process cools clay pot water? Evaporation. Which division heals a cut? Mitosis. What is displacement on a complete round trip? Zero.",
+      "If you nailed all three, you just locked down an entire week of Class 9 Science visually — subscribe to EduZonr for Week 2 and drop your score in the comments!"
     ],
     "lines_en": [
-      "Welcome to EduZonr — let's revise all of Week 1 Class 9 Science in one video with memory tricks!",
-      "Day 1 Evaporation: E-C-S rule — Evaporation causes Cooling, larger Surface Area speeds it up.",
-      "Day 2 Cell Division: M-2 / M-4 — Mitosis gives 2 identical diploid cells, Meiosis gives 4 haploid gametes.",
-      "Day 3 Motion: Distance is Scalar (+ always), Displacement is Vector (ZERO on round trips).",
-      "Day 4 Inertia: Newton's First Law — higher Mass means higher Inertia.",
-      "Day 5 Gravitation: Mass (kg) stays constant; Weight (W = mg) drops to 1/6th on the Moon.",
-      "Day 6 Mole Concept: 1 Mole = 6.022 × 10²³ particles; n = Given Mass ÷ Molar Mass.",
-      "Day 7 Diagrams: Follow P-R-T — neat Pencil, Right-side labels, Title below.",
-      "Next week covers Class 10 Science — subscribe and drop your quiz score below!"
+      "Welcome to EduZonr — today we are going to master every single core concept from Week 1 of Class 9 Science in one crisp, visual session.",
+      "Instead of memorizing boring paragraphs, we will picture every idea in 3D, lock it in with simple memory codes, and test ourselves with quick mental checkpoints along the way.",
+      "Let us kick off with Chapter 1: Evaporation and why an ordinary clay pot keeps water ice-cold without a single drop of electricity.",
+      "If you zoom deep inside the wall of a terracotta clay pot, you discover millions of microscopic pores invisible to the naked eye.",
+      "Tiny films of water seep slowly through these pores and coat the outer surface of the pot.",
+      "When warm outside air hits that thin outer layer, the fastest-moving water molecules absorb heat energy directly from the water inside and escape as vapor.",
+      "Because that energy leaves quietly during the change from liquid to gas without raising the temperature, exams call it the Latent Heat of Vaporization.",
+      "Three factors speed up evaporation: higher temperature, greater exposed surface area, and stronger wind speed — while high humidity slows it right down.",
+      "That is why tea cools faster in a wide saucer than a tall cup, why wet clothes dry faster on a breezy afternoon, and why desert coolers fail during heavy monsoon humidity.",
+      "Lock it in forever with the E-C-S code: Evaporation pulls heat away, Cooling stays behind, and Surface area accelerates the entire process.",
+      "Now let us zoom from terracotta pores straight into living human skin — Chapter 2: Cell Division, Mitosis, and Meiosis.",
+      "Whenever you scrape your knee or slice a finger on paper, your body launches an emergency repair shift within hours.",
+      "To patch that gap without altering your DNA blueprint, surrounding skin cells copy every single chromosome and split cleanly in half.",
+      "This equal-copy division is called Mitosis — one diploid parent cell produces two genetically identical diploid daughter cells.",
+      "Because both daughter cells keep the full double set of chromosomes, Mitosis powers body growth, organ development, and wound repair.",
+      "Meiosis is completely different: it operates only inside reproductive organs to create specialized sex cells known as gametes.",
+      "During Meiosis, a parent cell goes through two back-to-back divisions, shuffling genes through crossing over and producing four unique haploid cells.",
+      "Because each gamete carries only half the chromosome count, when two gametes combine during fertilization, the full chromosome number is magically restored.",
+      "Never confuse the two again with M-2 and M-4: Mitosis heals My Toes with 2 identical diploid cells, while Meiosis Makes Me unique gametes with 4 haploid cells.",
+      "Now let us jump outside into the street for Chapter 3: Motion — specifically, why you can walk ten kilometers and still end up with zero displacement.",
+      "Imagine leaving your front door, jogging five kilometers to a park, and jogging five kilometers right back to the exact same doorstep.",
+      "Your fitness watch records the total length of the entire journey — ten kilometers — and in physics, that total path length is called Distance.",
+      "Distance only cares about size, never direction, so it is a Scalar quantity and it can never drop below zero.",
+      "Displacement measures only the shortest straight-line arrow from your exact starting point to your exact ending point.",
+      "Because you ended at the exact doorstep where you began, that straight-line arrow has zero length — meaning your Displacement is exactly zero.",
+      "Remember D-S versus D-V: Distance is Scalar and always positive, while Displacement is a Vector that can be positive, negative, or zero.",
+      "Next comes Chapter 4: Inertia and Newton First Law of Motion — the real reason you lurch forward the instant a bus slams its brakes.",
+      "Every object with mass naturally resists any sudden change in what it is currently doing, whether resting still or cruising down a highway.",
+      "When a bus cruises at forty kilometers per hour, both the bus and your upper body travel together at forty kilometers per hour.",
+      "The second the brakes grab the wheels, your feet stop with the floor — yet your upper body wants to keep moving forward, pitching you ahead.",
+      "And the simple rule of inertia is mass: a heavy truck carries far more inertia than a bicycle, which is why stopping a truck takes vastly more force.",
+      "Now launch off Earth for Chapter 5: Gravitation — why your mass never changes on the Moon, yet your weight collapses to one-sixth.",
+      "Mass measures the total amount of matter packed inside your body in kilograms, so it stays identical on Earth, the Moon, or deep inside empty space.",
+      "Weight is actually a gravitational pull measured in Newtons, calculated by multiplying your mass by local gravitational acceleration: W equals m times g.",
+      "Because the Moon has roughly one-sixth the surface gravity of Earth, a sixty-kilogram astronaut still has sixty kilograms of mass, yet feels six times lighter.",
+      "Finally, shrink down to the atomic scale for Chapter 6: The Mole Concept — why chemists never count individual atoms one by one.",
+      "A single teaspoon of water holds so many trillions of trillions of molecules that counting one molecule per second would take longer than the age of the universe.",
+      "So chemists bundle atoms into a giant standard package called one Mole: exactly 6.022 times 10 to the power 23 particles, known as Avogadro Number.",
+      "And the golden numerical shortcut you need for every exam is n equals Given Mass divided by Molar Mass.",
+      "Before we wrap up, take three quick mental checks: which process cools clay pot water? Evaporation. Which division heals a cut? Mitosis. What is displacement on a complete round trip? Zero.",
+      "If you nailed all three, you just locked down an entire week of Class 9 Science visually — subscribe to EduZonr for Week 2 and drop your score in the comments!"
     ],
-    "search_queries": ["science classroom", "microscope biology", "astronaut moon", "physics notebook"],
-    "tags": ["eduzonr", "class9science", "revision", "memorytricks"],
-    "description": "Week 1 Complete Revision: Class 9 Science concepts + E-C-S, M-2/M-4, S vs V, M→I, W=mg, n=m/M & P-R-T memory tricks!"
+    "visuals": [
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Welcome to EduZonr — today we are going to master every single core concept from Week 1 of Class 9 Science in one c, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "CLASS 9 REVISION",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1000
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Instead of memorizing boring paragraphs, we will picture every idea in 3D, lock it in with simple memory codes, and, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1001
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Let us kick off with Chapter 1: Evaporation and why an ordinary clay pot keeps water ice-cold without a single drop, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Let us kick",
+        "camera": "pull_out",
+        "seed": 1002
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of If you zoom deep inside the wall of a terracotta clay pot, you discover millions of microscopic pores invisible to , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1003
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Tiny films of",
+          "water seep slowly",
+          "through these pores",
+          "and coat the"
+        ],
+        "caption": "Tiny films of water seep slowly through these pores and coat the outer surface of th"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of When warm outside air hits that thin outer layer, the fastest-moving water molecules absorb heat energy directly fr, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1005
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Because that energy leaves quietly during the change from liquid to gas without raising the temperature, exams call, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 1006
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Three factors speed up evaporation: higher temperature, greater exposed surface area, and stronger wind speed — whi, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1007
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of That is why tea cools faster in a wide saucer than a tall cup, why wet clothes dry faster on a breezy afternoon, an, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1008
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Lock it in forever with the E-C-S code: Evaporation pulls heat away, Cooling stays behind, and Surface area acceler, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1009
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Now let us",
+          "zoom from terracotta",
+          "pores straight into",
+          "living human skin"
+        ],
+        "caption": "Now let us zoom from terracotta pores straight into living human skin — Chapter 2: C"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Whenever you scrape your knee or slice a finger on paper, your body launches an emergency repair shift within hours, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1011
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of To patch that gap without altering your DNA blueprint, surrounding skin cells copy every single chromosome and spli, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1012
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of This equal-copy division is called Mitosis — one diploid parent cell produces two genetically identical diploid dau, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1013
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Because both daughter cells keep the full double set of chromosomes, Mitosis powers body growth, organ development,, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 1014
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Meiosis is completely different: it operates only inside reproductive organs to create specialized sex cells known , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1015
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "During Meiosis, a",
+          "parent cell goes",
+          "through two back-to-back",
+          "divisions, shuffling genes"
+        ],
+        "caption": "During Meiosis, a parent cell goes through two back-to-back divisions, shuffling gen"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Because each gamete carries only half the chromosome count, when two gametes combine during fertilization, the full, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1017
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Never confuse the two again with M-2 and M-4: Mitosis heals My Toes with 2 identical diploid cells, while Meiosis M, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 1018
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Now let us jump outside into the street for Chapter 3: Motion — specifically, why you can walk ten kilometers and s, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Now let us",
+        "camera": "pan_left",
+        "seed": 1019
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Imagine leaving your front door, jogging five kilometers to a park, and jogging five kilometers right back to the e, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1020
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Your fitness watch records the total length of the entire journey — ten kilometers — and in physics, that total pat, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1021
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Distance only cares",
+          "about size, never",
+          "direction, so it",
+          "is a Scalar"
+        ],
+        "caption": "Distance only cares about size, never direction, so it is a Scalar quantity and it c"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Displacement measures only the shortest straight-line arrow from your exact starting point to your exact ending poi, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1023
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Because you ended at the exact doorstep where you began, that straight-line arrow has zero length — meaning your Di, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1024
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Remember D-S versus D-V: Distance is Scalar and always positive, while Displacement is a Vector that can be positiv, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1025
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Next comes Chapter 4: Inertia and Newton First Law of Motion — the real reason you lurch forward the instant a bus , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Next comes Chapter",
+        "camera": "pull_out",
+        "seed": 1026
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Every object with mass naturally resists any sudden change in what it is currently doing, whether resting still or , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1027
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "When a bus",
+          "cruises at forty",
+          "kilometers per hour,",
+          "both the bus"
+        ],
+        "caption": "When a bus cruises at forty kilometers per hour, both the bus and your upper body tr"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of The second the brakes grab the wheels, your feet stop with the floor — yet your upper body wants to keep moving for, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1029
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of And the simple rule of inertia is mass: a heavy truck carries far more inertia than a bicycle, which is why stoppin, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 1030
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Now launch off Earth for Chapter 5: Gravitation — why your mass never changes on the Moon, yet your weight collapse, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Now launch off",
+        "camera": "pan_left",
+        "seed": 1031
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Mass measures the total amount of matter packed inside your body in kilograms, so it stays identical on Earth, the , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1032
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Weight is actually a gravitational pull measured in Newtons, calculated by multiplying your mass by local gravitati, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1033
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Because the Moon",
+          "has roughly one-sixth",
+          "the surface gravity",
+          "of Earth, a"
+        ],
+        "caption": "Because the Moon has roughly one-sixth the surface gravity of Earth, a sixty-kilogra"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Finally, shrink down to the atomic scale for Chapter 6: The Mole Concept — why chemists never count individual atom, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Finally, shrink down",
+        "camera": "pan_left",
+        "seed": 1035
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of A single teaspoon of water holds so many trillions of trillions of molecules that counting one molecule per second , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 1036
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of So chemists bundle atoms into a giant standard package called one Mole: exactly 6.022 times 10 to the power 23 part, vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 1037
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of And the golden numerical shortcut you need for every exam is n equals Given Mass divided by Molar Mass., vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 1038
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Before we wrap up, take three quick mental checks: which process cools clay pot water? Evaporation. Which division , vibrant cyan amber and violet scientific CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 1039
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "If you nailed",
+          "all three, you",
+          "just locked down",
+          "an entire week"
+        ],
+        "caption": "If you nailed all three, you just locked down an entire week of Class 9 Science visu"
+      }
+    ],
+    "search_queries": [
+      "science visualization",
+      "physics 3d"
+    ],
+    "tags": [
+      "eduzonr",
+      "class9science",
+      "fullrevision",
+      "memorytricks",
+      "3dscience"
+    ],
+    "description": "Full 6-minute visual Class 9 Science revision: Evaporation, Mitosis vs Meiosis, Distance vs Displacement, Inertia, Gravitation & Mole Concept with memory codes!"
   },
   {
     "id": "edu_c10_long_wk2",
     "series": "EduZonr Class 10 Weekly Revision",
-    "episode": "Week 2 — Board Science Memory Tricks",
-    "next_episode": "Week 3: Class 9 Maths & Science Deep-Dive",
+    "episode": "Week 2 — Complete 3D Board Masterclass",
+    "next_episode": "Week 3: Class 9 & 10 Physics Numericals Deep-Dive",
     "category": "Science",
     "emotion": "Confidence",
     "tone": "Exam Coach",
     "confidence": "HIGH",
-    "sources": ["Official Class 10 Science Curriculum Concepts"],
-    "title": "Class 10 Science Week 2 Revision & 5 Board Diagram Tricks | EduZonr",
+    "sources": [
+      "Official Class 10 Science Curriculum Concepts"
+    ],
+    "title": "Class 10 Science Complete Revision in 6 Minutes (3D Visuals) | EduZonr",
     "lines_hi": [
-      "Welcome to EduZonr — aaj Class 10 Science ke saare 7 Week 2 topics aur 5 board diagrams ek saath revise karte hain!",
-      "Day 8 Redox Reaction: OIL RIG yaad rakho — Oxidation Is Loss of electrons, Reduction Is Gain.",
-      "Day 9 Human Heart: Double Circulation mein R-L/A rule — Right side deoxygenated lungs ko, Left side oxygenated Aorta se body ko.",
-      "Day 10 Nephron: G-B-R-U flow — Glomerulus, Bowman's Capsule, Reabsorption, aur Urine out.",
-      "Day 11 Convex Lens: Sirf 2 rays — parallel ray F2 se, optical centre ray seedhi. Exception: F1 aur O ke beech Virtual image.",
-      "Day 12 Human Eye: M-C / H-X trick — Myopia = Concave lens, Hypermetropia = Convex lens.",
-      "Day 13 Solenoid: Right-Hand Thumb Rule — thumb = current, fingers = magnetic field. Field lines hamesha closed loops banati hain.",
-      "Day 14 Top 5 Diagrams: Roz ek diagram 5 minute draw karo — L-A-T checklist: Labels, Arrows, Title!",
-      "Comment mein batao kaunsa chapter sabse tough lagta hai — uspar next dedicated Short banega!"
+      "Welcome to EduZonr — today we are mastering every high-weightage Class 10 Science concept from Week 2 in one fast, crystal-clear visual masterclass.",
+      "We will break down Redox chemistry, the four-chambered Human Heart, Kidney filtration, Optical Lenses, Eye defects, and Magnetic fields — with unforgettable memory codes.",
+      "Let us begin with Chapter 1: Redox Reactions — the single hidden chemical battle behind both rusting iron gates and browning sliced bananas.",
+      "In chemistry, oxidation and reduction are two halves of the exact same handshake: whenever one substance loses electrons, its partner immediately gains them.",
+      "Remember OIL RIG forever: Oxidation Is Loss of electrons, and Reduction Is Gain of electrons.",
+      "In oxygen terms, gaining oxygen or losing hydrogen is oxidation, while losing oxygen or gaining hydrogen is reduction.",
+      "Rusting happens when solid iron loses electrons slowly in moist air to form flaky brown iron oxide — which weakens bridges, cars, and railings worldwide.",
+      "The exact same oxidation process turns a freshly peeled apple or banana brown within minutes of meeting atmospheric oxygen.",
+      "So whenever you spot an equation in an exam, simply hunt for the atom losing electrons — that one is oxidized — and its partner is automatically reduced.",
+      "Now let us step inside the human chest for Chapter 2: The Four-Chambered Heart and Double Circulation.",
+      "Unlike fish that pump blood through just two chambers, humans demand massive oxygen energy to power warm-blooded muscles and our giant brain.",
+      "If oxygen-rich blood ever mixed freely with oxygen-poor blood, our cells would suffocate in exhaustion.",
+      "That is why nature split the heart down the middle into four precision chambers: two upper receiving atria and two muscular lower pumping ventricles.",
+      "Oxygen-poor blood returning from the body enters the right atrium, drops into the right ventricle, and blasts out to the lungs to pick up fresh oxygen.",
+      "Fresh crimson oxygenated blood returns to the left atrium, drops into the thick-walled left ventricle, and rockets out through the aorta to the entire body.",
+      "Notice why the left ventricle wall is dramatically thicker than the right: the right only pumps to nearby lungs, while the left must power blood from head to toe.",
+      "Lock in R-L-A: Right sends deoxygenated blood to the Lungs, and Left pumps oxygenated blood through the Aorta.",
+      "Next, follow that blood straight into Chapter 3: The Nephron — the microscopic filtration factory packed by the million inside each kidney.",
+      "Every single minute, your kidneys scrub metabolic waste like urea out of your bloodstream while saving vital glucose, amino acids, and water.",
+      "Each nephron starts with a high-pressure capillary knot called the Glomerulus nestled neatly inside a cup-shaped Bowman Capsule.",
+      "Blood pressure pushes water and dissolved solutes through the capsule wall into the long winding renal tubule.",
+      "As the filtrate snakes through the tubule, surrounding blood vessels selectively reabsorb almost all useful water, glucose, and essential salts back into circulation.",
+      "Only concentrated excess waste travels forward into the collecting duct to leave the body as urine.",
+      "Lock in the G-B-R-U sequence forever: Glomerulus filters, Bowman Capsule catches, Reabsorption rescues good nutrients, and Urine exits.",
+      "Now bend beams of light in Chapter 4: Convex Lenses — the magnifying optics inside cameras, microscopes, and your very own eye.",
+      "You never need to memorize ten messy rays to draw a clean ray diagram — just two simple golden rays reveal the exact image every single time.",
+      "Ray one enters parallel to the principal axis and refracts cleanly through the far focal point F2.",
+      "Ray two aims straight through the geometric optical center O and passes right through without bending at all.",
+      "Wherever those two rays intersect is the exact location, size, and orientation of your image.",
+      "Every real image forms inverted on the opposite side of the lens — except for one famous exam trap.",
+      "When you slide an object closer than one focal length, between F1 and O, the emerging rays spread apart and create an upright, magnified virtual image — the exact trick behind a magnifying glass.",
+      "That leads straight into Chapter 5: Defects of the Human Eye — Myopia and Hypermetropia.",
+      "In Myopia, or nearsightedness, distant objects blur because incoming light focuses too early right in front of the retina — fixed cleanly with a diverging Concave lens.",
+      "In Hypermetropia, or farsightedness, nearby text blurs because light focuses behind the retina — fixed cleanly with a converging Convex lens.",
+      "Lock it in with M-C and H-X: Myopia uses Concave, and Hypermetropia uses Convex — you will never swap them during a board exam.",
+      "Finally, visualize invisible forces in Chapter 6: Magnetic Fields around a Current-Carrying Solenoid.",
+      "Wrap insulated copper wire into a tight cylindrical coil, pass electric current through it, and an invisible bar magnet suddenly snaps to life.",
+      "Magnetic field lines always emerge from the north pole outside the coil, curve gracefully into the south pole, run straight inside from south to north, and form closed continuous loops that never intersect.",
+      "Use the Right-Hand Thumb Rule: point your thumb along conventional current direction, and your curled fingers reveal the exact direction of the magnetic field.",
+      "Before we finish, run three instant mental checks: OIL RIG stands for what? Oxidation Is Loss, Reduction Is Gain. Which lens fixes Myopia? Concave. What separates the right and left sides of the heart? The septum.",
+      "Subscribe to EduZonr right now for weekly animated Class 9 and Class 10 masterclasses, and comment the toughest chapter you want visualized in 3D next!"
     ],
     "lines_en": [
-      "Welcome to EduZonr — let's revise all 7 Class 10 Science Week 2 topics and 5 key diagrams!",
-      "Day 8 Redox: Remember OIL RIG — Oxidation Is Loss, Reduction Is Gain.",
-      "Day 9 Human Heart: R-L/A rule — Right sends deoxygenated to lungs, Left pumps oxygenated via Aorta.",
-      "Day 10 Nephron: G-B-R-U flow — Glomerulus, Bowman's Capsule, Reabsorption, Urine.",
-      "Day 11 Convex Lens: Just 2 rays — parallel via F2, straight via O. Exception: between F1 & O = Virtual.",
-      "Day 12 Human Eye: M-C / H-X — Myopia uses Concave, Hypermetropia uses Convex.",
-      "Day 13 Solenoid: Right-Hand Thumb Rule; field lines form closed loops and never intersect.",
-      "Day 14 Top 5 Diagrams: 5 minutes daily with L-A-T — Labels, Arrows, Title!",
-      "Comment the toughest chapter below for our next dedicated Short!"
+      "Welcome to EduZonr — today we are mastering every high-weightage Class 10 Science concept from Week 2 in one fast, crystal-clear visual masterclass.",
+      "We will break down Redox chemistry, the four-chambered Human Heart, Kidney filtration, Optical Lenses, Eye defects, and Magnetic fields — with unforgettable memory codes.",
+      "Let us begin with Chapter 1: Redox Reactions — the single hidden chemical battle behind both rusting iron gates and browning sliced bananas.",
+      "In chemistry, oxidation and reduction are two halves of the exact same handshake: whenever one substance loses electrons, its partner immediately gains them.",
+      "Remember OIL RIG forever: Oxidation Is Loss of electrons, and Reduction Is Gain of electrons.",
+      "In oxygen terms, gaining oxygen or losing hydrogen is oxidation, while losing oxygen or gaining hydrogen is reduction.",
+      "Rusting happens when solid iron loses electrons slowly in moist air to form flaky brown iron oxide — which weakens bridges, cars, and railings worldwide.",
+      "The exact same oxidation process turns a freshly peeled apple or banana brown within minutes of meeting atmospheric oxygen.",
+      "So whenever you spot an equation in an exam, simply hunt for the atom losing electrons — that one is oxidized — and its partner is automatically reduced.",
+      "Now let us step inside the human chest for Chapter 2: The Four-Chambered Heart and Double Circulation.",
+      "Unlike fish that pump blood through just two chambers, humans demand massive oxygen energy to power warm-blooded muscles and our giant brain.",
+      "If oxygen-rich blood ever mixed freely with oxygen-poor blood, our cells would suffocate in exhaustion.",
+      "That is why nature split the heart down the middle into four precision chambers: two upper receiving atria and two muscular lower pumping ventricles.",
+      "Oxygen-poor blood returning from the body enters the right atrium, drops into the right ventricle, and blasts out to the lungs to pick up fresh oxygen.",
+      "Fresh crimson oxygenated blood returns to the left atrium, drops into the thick-walled left ventricle, and rockets out through the aorta to the entire body.",
+      "Notice why the left ventricle wall is dramatically thicker than the right: the right only pumps to nearby lungs, while the left must power blood from head to toe.",
+      "Lock in R-L-A: Right sends deoxygenated blood to the Lungs, and Left pumps oxygenated blood through the Aorta.",
+      "Next, follow that blood straight into Chapter 3: The Nephron — the microscopic filtration factory packed by the million inside each kidney.",
+      "Every single minute, your kidneys scrub metabolic waste like urea out of your bloodstream while saving vital glucose, amino acids, and water.",
+      "Each nephron starts with a high-pressure capillary knot called the Glomerulus nestled neatly inside a cup-shaped Bowman Capsule.",
+      "Blood pressure pushes water and dissolved solutes through the capsule wall into the long winding renal tubule.",
+      "As the filtrate snakes through the tubule, surrounding blood vessels selectively reabsorb almost all useful water, glucose, and essential salts back into circulation.",
+      "Only concentrated excess waste travels forward into the collecting duct to leave the body as urine.",
+      "Lock in the G-B-R-U sequence forever: Glomerulus filters, Bowman Capsule catches, Reabsorption rescues good nutrients, and Urine exits.",
+      "Now bend beams of light in Chapter 4: Convex Lenses — the magnifying optics inside cameras, microscopes, and your very own eye.",
+      "You never need to memorize ten messy rays to draw a clean ray diagram — just two simple golden rays reveal the exact image every single time.",
+      "Ray one enters parallel to the principal axis and refracts cleanly through the far focal point F2.",
+      "Ray two aims straight through the geometric optical center O and passes right through without bending at all.",
+      "Wherever those two rays intersect is the exact location, size, and orientation of your image.",
+      "Every real image forms inverted on the opposite side of the lens — except for one famous exam trap.",
+      "When you slide an object closer than one focal length, between F1 and O, the emerging rays spread apart and create an upright, magnified virtual image — the exact trick behind a magnifying glass.",
+      "That leads straight into Chapter 5: Defects of the Human Eye — Myopia and Hypermetropia.",
+      "In Myopia, or nearsightedness, distant objects blur because incoming light focuses too early right in front of the retina — fixed cleanly with a diverging Concave lens.",
+      "In Hypermetropia, or farsightedness, nearby text blurs because light focuses behind the retina — fixed cleanly with a converging Convex lens.",
+      "Lock it in with M-C and H-X: Myopia uses Concave, and Hypermetropia uses Convex — you will never swap them during a board exam.",
+      "Finally, visualize invisible forces in Chapter 6: Magnetic Fields around a Current-Carrying Solenoid.",
+      "Wrap insulated copper wire into a tight cylindrical coil, pass electric current through it, and an invisible bar magnet suddenly snaps to life.",
+      "Magnetic field lines always emerge from the north pole outside the coil, curve gracefully into the south pole, run straight inside from south to north, and form closed continuous loops that never intersect.",
+      "Use the Right-Hand Thumb Rule: point your thumb along conventional current direction, and your curled fingers reveal the exact direction of the magnetic field.",
+      "Before we finish, run three instant mental checks: OIL RIG stands for what? Oxidation Is Loss, Reduction Is Gain. Which lens fixes Myopia? Concave. What separates the right and left sides of the heart? The septum.",
+      "Subscribe to EduZonr right now for weekly animated Class 9 and Class 10 masterclasses, and comment the toughest chapter you want visualized in 3D next!"
     ],
-    "search_queries": ["science laboratory", "human heart medical", "optical lens", "student studying"],
-    "tags": ["eduzonr", "class10science", "boardrevision", "diagrams"],
-    "description": "Week 2 Complete Revision: Class 10 Science Redox, Heart, Nephron, Convex Lens, Eye, Solenoid & Top 5 Diagrams!"
+    "visuals": [
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Welcome to EduZonr — today we are mastering every high-weightage Class 10 Science concept from Week 2 in one fast, , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "CLASS 10 REVISION",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2000
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of We will break down Redox chemistry, the four-chambered Human Heart, Kidney filtration, Optical Lenses, Eye defects,, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2001
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Let us begin with Chapter 1: Redox Reactions — the single hidden chemical battle behind both rusting iron gates and, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Let us begin",
+        "camera": "pull_out",
+        "seed": 2002
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of In chemistry, oxidation and reduction are two halves of the exact same handshake: whenever one substance loses elec, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2003
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Remember OIL RIG",
+          "forever: Oxidation Is",
+          "Loss of electrons,",
+          "and Reduction Is"
+        ],
+        "caption": "Remember OIL RIG forever: Oxidation Is Loss of electrons, and Reduction Is Gain of e"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of In oxygen terms, gaining oxygen or losing hydrogen is oxidation, while losing oxygen or gaining hydrogen is reducti, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2005
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Rusting happens when solid iron loses electrons slowly in moist air to form flaky brown iron oxide — which weakens , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 2006
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of The exact same oxidation process turns a freshly peeled apple or banana brown within minutes of meeting atmospheric, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2007
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of So whenever you spot an equation in an exam, simply hunt for the atom losing electrons — that one is oxidized — and, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2008
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Now let us step inside the human chest for Chapter 2: The Four-Chambered Heart and Double Circulation., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2009
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Unlike fish that",
+          "pump blood through",
+          "just two chambers,",
+          "humans demand massive"
+        ],
+        "caption": "Unlike fish that pump blood through just two chambers, humans demand massive oxygen "
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of If oxygen-rich blood ever mixed freely with oxygen-poor blood, our cells would suffocate in exhaustion., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2011
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of That is why nature split the heart down the middle into four precision chambers: two upper receiving atria and two , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2012
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Oxygen-poor blood returning from the body enters the right atrium, drops into the right ventricle, and blasts out t, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2013
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Fresh crimson oxygenated blood returns to the left atrium, drops into the thick-walled left ventricle, and rockets , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 2014
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Notice why the left ventricle wall is dramatically thicker than the right: the right only pumps to nearby lungs, wh, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2015
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Lock in R-L-A:",
+          "Right sends deoxygenated",
+          "blood to the",
+          "Lungs, and Left"
+        ],
+        "caption": "Lock in R-L-A: Right sends deoxygenated blood to the Lungs, and Left pumps oxygenate"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Next, follow that blood straight into Chapter 3: The Nephron — the microscopic filtration factory packed by the mil, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2017
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Every single minute, your kidneys scrub metabolic waste like urea out of your bloodstream while saving vital glucos, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 2018
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Each nephron starts with a high-pressure capillary knot called the Glomerulus nestled neatly inside a cup-shaped Bo, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Each nephron starts",
+        "camera": "pan_left",
+        "seed": 2019
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Blood pressure pushes water and dissolved solutes through the capsule wall into the long winding renal tubule., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2020
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of As the filtrate snakes through the tubule, surrounding blood vessels selectively reabsorb almost all useful water, , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2021
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Only concentrated excess",
+          "waste travels forward",
+          "into the collecting",
+          "duct to leave"
+        ],
+        "caption": "Only concentrated excess waste travels forward into the collecting duct to leave the"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Lock in the G-B-R-U sequence forever: Glomerulus filters, Bowman Capsule catches, Reabsorption rescues good nutrien, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2023
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Now bend beams of light in Chapter 4: Convex Lenses — the magnifying optics inside cameras, microscopes, and your v, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2024
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of You never need to memorize ten messy rays to draw a clean ray diagram — just two simple golden rays reveal the exac, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2025
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Ray one enters parallel to the principal axis and refracts cleanly through the far focal point F2., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Ray one enters",
+        "camera": "pull_out",
+        "seed": 2026
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Ray two aims straight through the geometric optical center O and passes right through without bending at all., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2027
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Wherever those two",
+          "rays intersect is",
+          "the exact location,",
+          "size, and orientation"
+        ],
+        "caption": "Wherever those two rays intersect is the exact location, size, and orientation of yo"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Every real image forms inverted on the opposite side of the lens — except for one famous exam trap., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2029
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of When you slide an object closer than one focal length, between F1 and O, the emerging rays spread apart and create , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 2030
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of That leads straight into Chapter 5: Defects of the Human Eye — Myopia and Hypermetropia., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "That leads straight",
+        "camera": "pan_left",
+        "seed": 2031
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of In Myopia, or nearsightedness, distant objects blur because incoming light focuses too early right in front of the , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2032
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of In Hypermetropia, or farsightedness, nearby text blurs because light focuses behind the retina — fixed cleanly with, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2033
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Lock it in",
+          "with M-C and",
+          "H-X: Myopia uses",
+          "Concave, and Hypermetropia"
+        ],
+        "caption": "Lock it in with M-C and H-X: Myopia uses Concave, and Hypermetropia uses Convex — yo"
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Finally, visualize invisible forces in Chapter 6: Magnetic Fields around a Current-Carrying Solenoid., vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "Finally, visualize invisible",
+        "camera": "pan_left",
+        "seed": 2035
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Wrap insulated copper wire into a tight cylindrical coil, pass electric current through it, and an invisible bar ma, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "push_in",
+        "seed": 2036
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Magnetic field lines always emerge from the north pole outside the coil, curve gracefully into the south pole, run , vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_right",
+        "seed": 2037
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Use the Right-Hand Thumb Rule: point your thumb along conventional current direction, and your curled fingers revea, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pull_out",
+        "seed": 2038
+      },
+      {
+        "type": "render3d",
+        "prompt": "photorealistic 3D educational visualization of Before we finish, run three instant mental checks: OIL RIG stands for what? Oxidation Is Loss, Reduction Is Gain. W, vibrant blue crimson and golden anatomical and physics CGI, dramatic rim lighting, octane render, unreal engine 5, ultra detailed, no text, no watermark",
+        "badge": "",
+        "label": "",
+        "camera": "pan_left",
+        "seed": 2039
+      },
+      {
+        "type": "flow",
+        "title": "KEY CONCEPT FLOW",
+        "steps": [
+          "Subscribe to EduZonr",
+          "right now for",
+          "weekly animated Class",
+          "9 and Class"
+        ],
+        "caption": "Subscribe to EduZonr right now for weekly animated Class 9 and Class 10 masterclasse"
+      }
+    ],
+    "search_queries": [
+      "human heart 3d",
+      "optical lens 3d"
+    ],
+    "tags": [
+      "eduzonr",
+      "class10science",
+      "boardrevision",
+      "diagrams",
+      "3dscience"
+    ],
+    "description": "Full 6-minute visual Class 10 Science revision: Redox, Human Heart, Nephron, Convex Lens, Eye Defects & Solenoid with memory codes!"
   }
 ]
