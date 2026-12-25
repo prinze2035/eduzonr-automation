@@ -1,10 +1,11 @@
 {
   "used_ids": [
     "edu_c9_long_wk1",
-    "edu_c9_d01_evap"
+    "edu_c9_d01_evap",
+    "edu_c9_d02_cell"
   ],
-  "short_count": 1,
-  "last_upload_short": "2026-12-24T14:21:46.768711",
+  "short_count": 2,
+  "last_upload_short": "2026-12-25T02:20:14.841589",
   "last_upload_long": "2026-12-24T09:44:24.751628",
   "uploaded_long_videos": [
     {
