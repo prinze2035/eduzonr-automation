@@ -314,6 +314,20 @@ def main() -> None:
             except Exception:
                 vid_dur = None
             edu_details = _build_studio_education_details(topic, args.mode, video_duration_s=vid_dur)
+            state.setdefault("pending_studio_sync", []).append(
+                {
+                    "video_id": video_id,
+                    "topic_id": topic["id"],
+                    "title": topic["title"],
+                    "channel": "EduZonr",
+                    "type": edu_details["type"],
+                    "academic_system": edu_details["academic_system"],
+                    "level": edu_details["level"],
+                    "problems": edu_details["problems"],
+                    "keep_private": True,
+                    "synced": False,
+                }
+            )
             logger.info(
                 "Studio Education Details (manual paste — not exposed by Data API v3):\n"
                 "  Type: %s\n  Academic system: %s\n  Level: %s\n  Problems:\n%s",
