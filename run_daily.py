@@ -164,6 +164,40 @@ def _build_rich_description(topic: dict, mode: str, hashtag_line: str, related_l
     return "\n\n".join(parts)
 
 
+def _build_studio_education_details(topic: dict, mode: str) -> dict[str, str]:
+    """Build copy-paste values for YouTube Studio's Education-only fields.
+
+    Note: YouTube Data API v3 supports categoryId='27' (Education) but does not expose
+    Studio's Type, Problems, Academic system, or Level fields via API.
+    """
+    fmt = (topic.get("format_mode") or "").strip().lower()
+    edu_type = "Problem walkthrough" if (fmt == "exam_sprint" or "solve" in topic.get("title", "").lower()) else "Concept overview"
+    if mode == "long" and "revision" in topic.get("title", "").lower():
+        edu_type = "Lecture"
+
+    problems: list[str] = []
+    if topic.get("problems"):
+        problems = [str(p).strip() for p in topic["problems"] if str(p).strip()]
+    else:
+        # Derive a clean 0:00 problem line from the title / first question line
+        clean_title = topic.get("title", "").split("|")[0].replace("#shorts", "").strip()
+        if clean_title:
+            problems.append(f"0:00 {clean_title}")
+        for idx, line in enumerate(topic.get("lines_en") or []):
+            if idx > 0 and "?" in line and len(problems) < 5:
+                secs = idx * (7 if mode == "short" else 14)
+                mm, ss = divmod(secs, 60)
+                problems.append(f"{mm}:{ss:02d} {line.strip()}")
+
+    class_lvl = (topic.get("class_level") or "Class 9-10").strip()
+    return {
+        "type": edu_type,
+        "problems": "\n".join(problems),
+        "academic_system": "India",
+        "level": f"Secondary school ({class_lvl})",
+    }
+
+
 def _check_upload_cooldown(mode: str, state: dict, logger: logging.Logger) -> None:
     """Anti-spam guard: prevent burst uploads from simultaneous wake-up catch-ups."""
     key = f"last_upload_{mode}"
@@ -262,6 +296,15 @@ def main() -> None:
                         "title": topic["title"],
                     }
                 )
+            edu_details = _build_studio_education_details(topic, args.mode)
+            logger.info(
+                "Studio Education Details (manual paste — not exposed by Data API v3):\n"
+                "  Type: %s\n  Academic system: %s\n  Level: %s\n  Problems:\n%s",
+                edu_details["type"],
+                edu_details["academic_system"],
+                edu_details["level"],
+                edu_details["problems"],
+            )
             summary_path = os.getenv("GITHUB_STEP_SUMMARY")
             if summary_path:
                 with open(summary_path, "a", encoding="utf-8") as sf:
@@ -274,6 +317,12 @@ def main() -> None:
                             f"- **Suggested Related Video to pin in Studio:** "
                             f"{related_long.get('title', '')} (`https://youtu.be/{related_long['id']}`)\n"
                         )
+                    sf.write("\n#### YouTube Studio Education Fields (copy-paste — API doesn't expose these)\n")
+                    sf.write(f"- **Category:** `Education` (already set via API `categoryId=27`)\n")
+                    sf.write(f"- **Type:** `{edu_details['type']}`\n")
+                    sf.write(f"- **Academic system:** `{edu_details['academic_system']}`\n")
+                    sf.write(f"- **Level:** `{edu_details['level']}`\n")
+                    sf.write(f"- **Problems:**\n```text\n{edu_details['problems']}\n```\n")
 
             # Auto-generate and attach a high-CTR 1280x720 thumbnail for Long-Form videos
             if args.mode == "long":
