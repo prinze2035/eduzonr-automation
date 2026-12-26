@@ -138,6 +138,88 @@ def _probe_duration(media_path: Path) -> float:
     return float(result.stdout.strip())
 
 
+async def _synthesize_line_with_fallback(
+    text: str,
+    raw_mp3: Path,
+    voice: str,
+    rate: str,
+    pitch: str,
+    prefer_gtts: bool = False,
+) -> tuple[str, bool]:
+    """Synthesize a single line using edge-tts with retries & voice fallback, then gTTS backup.
+
+    Returns (engine_label, edge_tts_blocked_hint).
+    """
+    last_exc: Exception | None = None
+    if not prefer_gtts:
+        fallback_voices = [voice]
+        for candidate in ("en-US-AndrewNeural", "en-US-AvaNeural", "en-US-AriaNeural", "en-US-GuyNeural"):
+            if candidate not in fallback_voices:
+                fallback_voices.append(candidate)
+
+        for v_idx, v in enumerate(fallback_voices):
+            max_attempts = 2 if v_idx == 0 else 1
+            for attempt in range(1, max_attempts + 1):
+                try:
+                    raw_mp3.unlink(missing_ok=True)
+                    communicate = edge_tts.Communicate(text=text, voice=v, rate=rate, pitch=pitch)
+                    await communicate.save(str(raw_mp3))
+                    if raw_mp3.exists() and raw_mp3.stat().st_size > 200:
+                        return f"edge-tts:{v}", False
+                    raise RuntimeError(f"edge-tts produced empty file for voice {v}")
+                except Exception as exc:
+                    last_exc = exc
+                    wait_s = min(6.0, (1.5 ** attempt) + random.uniform(0.3, 0.9))
+                    print(
+                        f"[TTS] edge-tts failed (voice={v}, attempt={attempt}/{max_attempts}): "
+                        f"{type(exc).__name__}: {exc}. Retrying in {wait_s:.1f}s..."
+                    )
+                    await asyncio.sleep(wait_s)
+
+    # Final safety net: gTTS (free Google TTS, immune to Edge WebSocket 1006 / Azure IP blocks)
+    try:
+        from gtts import gTTS
+
+        gtts_raw = raw_mp3.with_suffix(".gtts.mp3")
+        gtts_raw.unlink(missing_ok=True)
+        if not prefer_gtts:
+            print(f"[TTS] All edge-tts voices failed ({last_exc}); switching to gTTS.")
+        tts = gTTS(text=text, lang="en", tld="com", slow=False)
+        tts.save(str(gtts_raw))
+        subprocess.run(
+            [
+                FFMPEG_BIN,
+                "-y",
+                "-i",
+                str(gtts_raw),
+                "-af",
+                "atempo=1.10",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                "192k",
+                str(raw_mp3),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        gtts_raw.unlink(missing_ok=True)
+        if raw_mp3.exists() and raw_mp3.stat().st_size > 200:
+            return "gtts:en", True
+    except Exception as gtts_exc:
+        raise RuntimeError(
+            f"All TTS engines failed. Last edge-tts error: {last_exc}; gTTS error: {gtts_exc}"
+        ) from gtts_exc
+
+    raise RuntimeError(f"All TTS engines failed to generate audio. Last error: {last_exc}")
+
+
 async def _synthesize_hindi_lines(
     lines_hi: list[str],
     voice: str,
@@ -147,11 +229,22 @@ async def _synthesize_hindi_lines(
 ) -> list[tuple[Path, float]]:
     """Synthesize each sentence, trim leading/trailing dead-air silence, and return exact trimmed durations."""
     results: list[tuple[Path, float]] = []
+    edge_blocked = False
     for idx, line in enumerate(lines_hi):
         raw_mp3 = work_dir / f"tts_raw_{idx}.mp3"
         trimmed_mp3 = work_dir / f"tts_{idx}.mp3"
-        communicate = edge_tts.Communicate(text=line.strip(), voice=voice, rate=rate, pitch=pitch)
-        await communicate.save(str(raw_mp3))
+        engine_used, edge_blocked = await _synthesize_line_with_fallback(
+            text=line.strip(),
+            raw_mp3=raw_mp3,
+            voice=voice,
+            rate=rate,
+            pitch=pitch,
+            prefer_gtts=edge_blocked,
+        )
+        print(f"[TTS] Line {idx + 1}/{len(lines_hi)} synthesized via {engine_used}")
+        # Small pause between requests to avoid triggering Edge TTS rate limits
+        if idx + 1 < len(lines_hi) and not edge_blocked:
+            await asyncio.sleep(0.35)
         # Strip awkward TTS leading/trailing pauses so narration flows seamlessly!
         cmd_trim = [
             FFMPEG_BIN,
