@@ -1,5 +1,96 @@
 [
   {
+    "id": "edu_launch_active_recall",
+    "class_level": "Class 9-10",
+    "day": 0,
+    "format_mode": "exam_sprint",
+    "series": "EduZonr Exam Rescue",
+    "category": "Study Skills",
+    "emotion": "Relief & Focus",
+    "tone": "Friendly Tutor",
+    "confidence": "HIGH",
+    "exam_terms": [
+      "Active Recall",
+      "Self-Testing",
+      "Revision"
+    ],
+    "sources": [
+      "Roediger & Karpicke (2006) Test-Enhanced Learning, Psychological Science",
+      "Dunlosky et al. (2013) Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest"
+    ],
+    "title": "You Studied It Twice. Why Can't You Remember It? | EduZonr #shorts",
+    "thumbnail_text": "STUDIED TWICE\nSTILL BLANK?",
+    "lines_hi": [
+      "You read the chapter twice. Everything made sense. But when you try answering a question, your mind goes blank!",
+      "Here's the problem. Recognizing information while reading isn't the same as remembering it without looking.",
+      "Try this instead. Read one small section, close your book, and write three things you remember.",
+      "Now reopen it and check what you missed. Review the missing idea, then test yourself again.",
+      "This won't replace understanding difficult concepts. And you'll still need practice and revision.",
+      "Try it with one chapter today. Could you remember three key points without looking?"
+    ],
+    "lines_en": [
+      "You read the chapter twice. Everything made sense. But when you try answering a question, your mind goes blank!",
+      "Here's the problem. Recognizing information while reading isn't the same as remembering it without looking.",
+      "Try this instead. Read one small section, close your book, and write three things you remember.",
+      "Now reopen it and check what you missed. Review the missing idea, then test yourself again.",
+      "This won't replace understanding difficult concepts. And you'll still need practice and revision.",
+      "Try it with one chapter today. Could you remember three key points without looking?"
+    ],
+    "visuals": [
+      {
+        "type": "hero",
+        "badge": "EXAM RESCUE",
+        "title": "STUDIED TWICE,\nSTILL BLANK?",
+        "subtitle": "Why your mind freezes"
+      },
+      {
+        "type": "compare",
+        "badge": "THE PROBLEM",
+        "left_title": "RE-READING",
+        "left_val": "Passive",
+        "right_title": "RECALLING",
+        "right_val": "Active"
+      },
+      {
+        "type": "flow",
+        "badge": "TRY THIS TODAY",
+        "steps": [
+          "Read 1 Section",
+          "Close Book",
+          "Write 3 Points"
+        ]
+      },
+      {
+        "type": "rule",
+        "badge": "CHECK & REPEAT",
+        "title": "REVIEW THE GAPS",
+        "body": "Reopen -> mark what you missed -> test again"
+      },
+      {
+        "type": "stat",
+        "badge": "HONEST LIMIT",
+        "value": "STEP 1",
+        "label": "Still understand core concepts & practise"
+      },
+      {
+        "type": "takeaway",
+        "badge": "EDUZONR",
+        "title": "LEARN. SOLVE. REMEMBER.",
+        "body": "Could you recall 3 key points today?"
+      }
+    ],
+    "tags": [
+      "eduzonr",
+      "studyhacks",
+      "activerecall",
+      "examprep",
+      "class9",
+      "class10",
+      "shorts"
+    ],
+    "description": "EduZonr — Learn It. Solve It. Remember It.\nYou read a chapter twice and still blank out on the question? Try this 3-box active recall method today."
+  },
+  {
     "id": "edu_c9_d01_evap",
     "class_level": "Class 9",
     "day": 1,
