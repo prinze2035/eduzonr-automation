@@ -18,6 +18,11 @@ on:
         options:
           - short
           - long
+      force:
+        description: "Bypass anti-spam cooldown for manual catch-up"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -50,12 +55,19 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ github.event.inputs.mode }}"
+            if [ "${{ github.event.inputs.force }}" = "true" ]; then
+              FORCE_FLAG="--force"
+            else
+              FORCE_FLAG=""
+            fi
           elif [ "${{ github.event.schedule }}" = "30 5 * * 0,4" ]; then
             MODE="long"
+            FORCE_FLAG=""
           else
             MODE="short"
+            FORCE_FLAG=""
           fi
-          python run_daily.py --mode "$MODE" --upload
+          python run_daily.py --mode "$MODE" --upload $FORCE_FLAG
       - name: Commit updated state.json
         run: |
           git config user.name "eduzonr-bot"
