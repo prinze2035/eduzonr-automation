@@ -5,10 +5,11 @@
     "edu_c9_d02_cell",
     "edu_c9_d03_motion",
     "edu_c9_d04_inertia",
-    "edu_launch_active_recall"
+    "edu_launch_active_recall",
+    "edu_c9_d05_gravity"
   ],
-  "short_count": 5,
-  "last_upload_short": "2026-12-26T06:19:06.135889",
+  "short_count": 6,
+  "last_upload_short": "2026-12-26T14:06:07.612129",
   "last_upload_long": "2026-12-24T09:44:24.751628",
   "uploaded_long_videos": [
     {
@@ -16,6 +17,20 @@
       "topic_id": "edu_c9_long_wk1",
       "category": "Science",
       "title": "Class 9 Science Complete Week 1 Revision & Memory Tricks | EduZonr"
+    }
+  ],
+  "pending_studio_sync": [
+    {
+      "video_id": "OUU1vUqfG7k",
+      "topic_id": "edu_c9_d05_gravity",
+      "title": "Why You Weigh 6x Less on the Moon | Gravitation #shorts",
+      "channel": "EduZonr",
+      "type": "Concept overview",
+      "academic_system": "India",
+      "level": "Class 9",
+      "problems": "0:00 Why You Weigh 6x Less on the Moon",
+      "keep_private": true,
+      "synced": false
     }
   ]
 }
