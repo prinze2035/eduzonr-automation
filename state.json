@@ -3,10 +3,11 @@
     "edu_c9_long_wk1",
     "edu_c9_d01_evap",
     "edu_c9_d02_cell",
-    "edu_c9_d03_motion"
+    "edu_c9_d03_motion",
+    "edu_c9_d04_inertia"
   ],
-  "short_count": 3,
-  "last_upload_short": "2026-12-26T04:21:59.657043",
+  "short_count": 4,
+  "last_upload_short": "2026-12-26T04:36:23.880398",
   "last_upload_long": "2026-12-24T09:44:24.751628",
   "uploaded_long_videos": [
     {
