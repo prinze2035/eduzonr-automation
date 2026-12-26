@@ -164,7 +164,7 @@ def _build_rich_description(topic: dict, mode: str, hashtag_line: str, related_l
     return "\n\n".join(parts)
 
 
-def _build_studio_education_details(topic: dict, mode: str) -> dict[str, str]:
+def _build_studio_education_details(topic: dict, mode: str, video_duration_s: float | None = None) -> dict[str, str]:
     """Build copy-paste values for YouTube Studio's Education-only fields.
 
     Note: YouTube Data API v3 supports categoryId='27' (Education) but does not expose
@@ -175,26 +175,37 @@ def _build_studio_education_details(topic: dict, mode: str) -> dict[str, str]:
     if mode == "long" and "revision" in topic.get("title", "").lower():
         edu_type = "Lecture"
 
+    max_ts = max(1, int(video_duration_s) - 2) if (video_duration_s and video_duration_s > 3) else (24 if mode == "short" else 180)
+    lines_en = topic.get("lines_en") or []
     problems: list[str] = []
     if topic.get("problems"):
         problems = [str(p).strip() for p in topic["problems"] if str(p).strip()]
     else:
-        # Derive a clean 0:00 problem line from the title / first question line
         clean_title = topic.get("title", "").split("|")[0].replace("#shorts", "").strip()
         if clean_title:
             problems.append(f"0:00 {clean_title}")
-        for idx, line in enumerate(topic.get("lines_en") or []):
+        total_lines = max(len(lines_en), 1)
+        for idx, line in enumerate(lines_en):
             if idx > 0 and "?" in line and len(problems) < 5:
-                secs = idx * (7 if mode == "short" else 14)
+                if video_duration_s and video_duration_s > 3:
+                    secs = min(max_ts, max(1, int(round((idx / total_lines) * (video_duration_s - 2)))))
+                else:
+                    secs = min(max_ts, idx * (5 if mode == "short" else 14))
                 mm, ss = divmod(secs, 60)
                 problems.append(f"{mm}:{ss:02d} {line.strip()}")
 
-    class_lvl = (topic.get("class_level") or "Class 9-10").strip()
+    raw_lvl = (topic.get("class_level") or "Class 10").strip().lower()
+    if "10" in raw_lvl:
+        studio_level = "Class 10"
+    elif "9" in raw_lvl:
+        studio_level = "Class 9"
+    else:
+        studio_level = "Class 10"
     return {
         "type": edu_type,
         "problems": "\n".join(problems),
         "academic_system": "India",
-        "level": f"Secondary school ({class_lvl})",
+        "level": studio_level,
     }
 
 
@@ -296,7 +307,13 @@ def main() -> None:
                         "title": topic["title"],
                     }
                 )
-            edu_details = _build_studio_education_details(topic, args.mode)
+            vid_dur = None
+            try:
+                from video_builder import _probe_duration
+                vid_dur = _probe_duration(out_file)
+            except Exception:
+                vid_dur = None
+            edu_details = _build_studio_education_details(topic, args.mode, video_duration_s=vid_dur)
             logger.info(
                 "Studio Education Details (manual paste — not exposed by Data API v3):\n"
                 "  Type: %s\n  Academic system: %s\n  Level: %s\n  Problems:\n%s",
