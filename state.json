@@ -7,17 +7,24 @@
     "edu_c9_d04_inertia",
     "edu_launch_active_recall",
     "edu_c9_d05_gravity",
-    "edu_c9_d06_mole"
+    "edu_c9_d06_mole",
+    "edu_c10_long_wk2"
   ],
   "short_count": 7,
   "last_upload_short": "2026-12-27T02:14:51.019042",
-  "last_upload_long": "2026-12-24T09:44:24.751628",
+  "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
       "id": "WrDKPV5Heuk",
       "topic_id": "edu_c9_long_wk1",
       "category": "Science",
       "title": "Class 9 Science Complete Week 1 Revision & Memory Tricks | EduZonr"
+    },
+    {
+      "id": "R-Suj1I9BF4",
+      "topic_id": "edu_c10_long_wk2",
+      "category": "Science",
+      "title": "Class 10 Science Complete Revision in 6 Minutes (3D Visuals) | EduZonr"
     }
   ],
   "pending_studio_sync": [
@@ -42,6 +49,18 @@
       "academic_system": "India",
       "level": "Class 9",
       "problems": "0:00 How Many Molecules Fit in One Spoon of Water?",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "R-Suj1I9BF4",
+      "topic_id": "edu_c10_long_wk2",
+      "title": "Class 10 Science Complete Revision in 6 Minutes (3D Visuals) | EduZonr",
+      "channel": "EduZonr",
+      "type": "Lecture",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Class 10 Science Complete Revision in 6 Minutes (3D Visuals)\n5:17 Before we finish, run three instant mental checks: OIL RIG stands for what? Oxidation Is Loss, Reduction Is Gain. Which lens fixes Myopia? Concave. What separates the right and left sides of the heart? The septum.",
       "keep_private": true,
       "synced": false
     }
