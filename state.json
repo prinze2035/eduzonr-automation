@@ -8,10 +8,11 @@
     "edu_launch_active_recall",
     "edu_c9_d05_gravity",
     "edu_c9_d06_mole",
-    "edu_c10_long_wk2"
+    "edu_c10_long_wk2",
+    "edu_c9_d07_rev"
   ],
-  "short_count": 7,
-  "last_upload_short": "2026-12-27T02:14:51.019042",
+  "short_count": 8,
+  "last_upload_short": "2026-12-27T14:10:29.492648",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -61,6 +62,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Class 10 Science Complete Revision in 6 Minutes (3D Visuals)\n5:17 Before we finish, run three instant mental checks: OIL RIG stands for what? Oxidation Is Loss, Reduction Is Gain. Which lens fixes Myopia? Concave. What separates the right and left sides of the heart? The septum.",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "inougpiAZ7w",
+      "topic_id": "edu_c9_d07_rev",
+      "title": "3 Class 9 Science Diagrams Guaranteed in Exams! #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 9",
+      "problems": "0:00 3 Class 9 Science Diagrams Guaranteed in Exams!",
       "keep_private": true,
       "synced": false
     }
