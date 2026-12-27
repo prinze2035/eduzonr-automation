@@ -6,10 +6,11 @@
     "edu_c9_d03_motion",
     "edu_c9_d04_inertia",
     "edu_launch_active_recall",
-    "edu_c9_d05_gravity"
+    "edu_c9_d05_gravity",
+    "edu_c9_d06_mole"
   ],
-  "short_count": 6,
-  "last_upload_short": "2026-12-26T14:06:07.612129",
+  "short_count": 7,
+  "last_upload_short": "2026-12-27T02:14:51.019042",
   "last_upload_long": "2026-12-24T09:44:24.751628",
   "uploaded_long_videos": [
     {
@@ -29,6 +30,18 @@
       "academic_system": "India",
       "level": "Class 9",
       "problems": "0:00 Why You Weigh 6x Less on the Moon",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "MoCv57fTwkI",
+      "topic_id": "edu_c9_d06_mole",
+      "title": "How Many Molecules Fit in One Spoon of Water? | Mole Concept #shorts",
+      "channel": "EduZonr",
+      "type": "Concept overview",
+      "academic_system": "India",
+      "level": "Class 9",
+      "problems": "0:00 How Many Molecules Fit in One Spoon of Water?",
       "keep_private": true,
       "synced": false
     }
