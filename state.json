@@ -9,10 +9,11 @@
     "edu_c9_d05_gravity",
     "edu_c9_d06_mole",
     "edu_c10_long_wk2",
-    "edu_c9_d07_rev"
+    "edu_c9_d07_rev",
+    "edu_c10_d08_redox"
   ],
-  "short_count": 8,
-  "last_upload_short": "2026-12-27T14:10:29.492648",
+  "short_count": 9,
+  "last_upload_short": "2026-12-28T02:21:43.244185",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -74,6 +75,18 @@
       "academic_system": "India",
       "level": "Class 9",
       "problems": "0:00 3 Class 9 Science Diagrams Guaranteed in Exams!",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "X8aXb7PJ-e0",
+      "topic_id": "edu_c10_d08_redox",
+      "title": "Rusting Iron & Browning Bananas Share ONE Reaction | Redox #shorts",
+      "channel": "EduZonr",
+      "type": "Concept overview",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Rusting Iron & Browning Bananas Share ONE Reaction",
       "keep_private": true,
       "synced": false
     }
