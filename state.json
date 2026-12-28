@@ -10,10 +10,11 @@
     "edu_c9_d06_mole",
     "edu_c10_long_wk2",
     "edu_c9_d07_rev",
-    "edu_c10_d08_redox"
+    "edu_c10_d08_redox",
+    "edu_c10_d09_heart"
   ],
-  "short_count": 9,
-  "last_upload_short": "2026-12-28T02:21:43.244185",
+  "short_count": 10,
+  "last_upload_short": "2026-12-28T14:29:52.058581",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -87,6 +88,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Rusting Iron & Browning Bananas Share ONE Reaction",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "MHywYxlm14c",
+      "topic_id": "edu_c10_d09_heart",
+      "title": "Human Heart 4 chambers mein blood Double Pump kaise karta hai? #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Human Heart 4 chambers mein blood Double Pump kaise karta hai?",
       "keep_private": true,
       "synced": false
     }
