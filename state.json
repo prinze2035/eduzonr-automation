@@ -11,10 +11,11 @@
     "edu_c10_long_wk2",
     "edu_c9_d07_rev",
     "edu_c10_d08_redox",
-    "edu_c10_d09_heart"
+    "edu_c10_d09_heart",
+    "edu_c10_d10_nephron"
   ],
-  "short_count": 10,
-  "last_upload_short": "2026-12-28T14:29:52.058581",
+  "short_count": 11,
+  "last_upload_short": "2026-12-29T03:13:23.958405",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -100,6 +101,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Human Heart 4 chambers mein blood Double Pump kaise karta hai?",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "psYP1APrAUc",
+      "topic_id": "edu_c10_d10_nephron",
+      "title": "Tumhari kidney ek din mein blood ko 50 baar kaise filter karti hai? | Nephron #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Tumhari kidney ek din mein blood ko 50 baar kaise filter karti hai?",
       "keep_private": true,
       "synced": false
     }
