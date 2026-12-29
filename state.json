@@ -12,10 +12,11 @@
     "edu_c9_d07_rev",
     "edu_c10_d08_redox",
     "edu_c10_d09_heart",
-    "edu_c10_d10_nephron"
+    "edu_c10_d10_nephron",
+    "edu_c10_d11_lens"
   ],
-  "short_count": 11,
-  "last_upload_short": "2026-12-29T03:13:23.958405",
+  "short_count": 12,
+  "last_upload_short": "2026-12-29T14:22:10.121614",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -113,6 +114,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Tumhari kidney ek din mein blood ko 50 baar kaise filter karti hai?",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "k83poDWMQoc",
+      "topic_id": "edu_c10_d11_lens",
+      "title": "Convex Lens ke 2 rays \u2014 aur board ka 3-mark diagram ready! #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Convex Lens ke 2 rays \u2014 aur board ka 3-mark diagram ready!",
       "keep_private": true,
       "synced": false
     }
