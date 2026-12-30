@@ -13,10 +13,11 @@
     "edu_c10_d08_redox",
     "edu_c10_d09_heart",
     "edu_c10_d10_nephron",
-    "edu_c10_d11_lens"
+    "edu_c10_d11_lens",
+    "edu_c10_d12_eye"
   ],
-  "short_count": 12,
-  "last_upload_short": "2026-12-29T14:22:10.121614",
+  "short_count": 13,
+  "last_upload_short": "2026-12-30T02:18:02.017367",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -126,6 +127,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Convex Lens ke 2 rays \u2014 aur board ka 3-mark diagram ready!",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "tbF2LXaRjEA",
+      "topic_id": "edu_c10_d12_eye",
+      "title": "Aankh camera se better kyun hai \u2014 aur chashma kyun lagta hai? #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Aankh camera se better kyun hai \u2014 aur chashma kyun lagta hai?",
       "keep_private": true,
       "synced": false
     }
