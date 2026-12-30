@@ -14,10 +14,11 @@
     "edu_c10_d09_heart",
     "edu_c10_d10_nephron",
     "edu_c10_d11_lens",
-    "edu_c10_d12_eye"
+    "edu_c10_d12_eye",
+    "edu_c10_d13_solenoid"
   ],
-  "short_count": 13,
-  "last_upload_short": "2026-12-30T02:18:02.017367",
+  "short_count": 14,
+  "last_upload_short": "2026-12-30T14:25:43.817543",
   "last_upload_long": "2026-12-27T06:23:32.107946",
   "uploaded_long_videos": [
     {
@@ -139,6 +140,18 @@
       "academic_system": "India",
       "level": "Class 10",
       "problems": "0:00 Aankh camera se better kyun hai \u2014 aur chashma kyun lagta hai?",
+      "keep_private": true,
+      "synced": false
+    },
+    {
+      "video_id": "hHiNp8fJhxk",
+      "topic_id": "edu_c10_d13_solenoid",
+      "title": "Sirf ek coiled wire ko bar magnet kaise bana sakte hain? | Solenoid #shorts",
+      "channel": "EduZonr",
+      "type": "Problem walkthrough",
+      "academic_system": "India",
+      "level": "Class 10",
+      "problems": "0:00 Sirf ek coiled wire ko bar magnet kaise bana sakte hain?",
       "keep_private": true,
       "synced": false
     }
